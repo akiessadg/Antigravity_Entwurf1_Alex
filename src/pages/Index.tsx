@@ -1,12 +1,46 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Header from '@/components/Header';
+import Hero from '@/components/Hero';
+import TrustSection from '@/components/TrustSection';
+import BildungsbereicheSection from '@/components/BildungsbereicheSection';
+import TestimonialsSection from '@/components/TestimonialsSection';
+import SocialFeedSection from '@/components/SocialFeedSection';
+import FAQSection from '@/components/FAQSection';
+import ContactSection from '@/components/ContactSection';
+import Footer from '@/components/Footer';
+import ScrollLine from '@/components/ScrollLine';
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      {/* Signature scrolling line */}
+      <ScrollLine />
+      
+      {/* Header with navigation */}
+      <Header />
+      
+      {/* Hero section */}
+      <Hero />
+      
+      {/* Trust signals - certifications & partners */}
+      <TrustSection />
+      
+      {/* Bildungsbereiche - main navigation cards */}
+      <BildungsbereicheSection />
+      
+      {/* Testimonials */}
+      <TestimonialsSection />
+      
+      {/* Social media feed */}
+      <SocialFeedSection />
+      
+      {/* FAQ section */}
+      <FAQSection />
+      
+      {/* Contact section */}
+      <ContactSection />
+      
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
