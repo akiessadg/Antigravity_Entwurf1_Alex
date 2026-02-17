@@ -19,7 +19,7 @@ const certifications = [
 
 const TrustSection = () => {
   return (
-    <section className="py-16 bg-gradient-to-r from-ausbildung/5 via-weiterbildung/5 to-hochschule/5 border-y border-border">
+    <section className="py-16 bg-gradient-to-r from-ausbildung/5 via-background to-hochschule/5 border-y border-border">
       <div className="container">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Certifications */}

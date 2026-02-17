@@ -23,8 +23,8 @@ const Hero = () => {
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#7c7c7b]/75 via-[#7c7c7b]/35 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#5a5a59]/90 via-[#7c7c7b]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
       </div>
 
       {/* Content */}
@@ -50,7 +50,7 @@ const Hero = () => {
           >
             Deine Karriere im
             <span className="block">Gesundheitswesen</span>
-            <span className="block bg-gradient-to-r from-ausbildung via-weiterbildung to-hochschule bg-clip-text text-transparent">beginnt hier.</span>
+            <span className="block bg-gradient-to-r from-ausbildung-light via-weiterbildung-light to-hochschule-light bg-clip-text text-transparent">beginnt hier.</span>
           </motion.h1>
 
           {/* Subheadline */}
