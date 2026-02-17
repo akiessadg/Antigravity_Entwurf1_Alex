@@ -29,5 +29,5 @@ jobs:
           SSH_PRIVATE_KEY: ${{ secrets.MITTWALD_SSH_KEY }}
           REMOTE_HOST: ${{ secrets.MITTWALD_SERVER }}
           REMOTE_USER: ${{ secrets.MITTWALD_USERNAME }}
-          TARGET: "/html/loveable/" # Der Pfad von vorhin
+          TARGET: "/html/loveable-entwurf/" # Der Pfad von vorhin
           SOURCE: "/" # Lädt alles aus dem Repo hoch
