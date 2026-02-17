@@ -74,7 +74,7 @@ const BildungsbereicheSection = () => {
             Unsere Bildungsbereiche
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Finde den passenden Weg für deine Zukunft
+            Finde den passenden <span className="text-gradient">Weg für deine Zukunft</span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Ob Ausbildung, Weiterbildung, Studium oder Berufsanerkennung – 
@@ -97,8 +97,6 @@ const BildungsbereicheSection = () => {
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
               className="group relative bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"
             >
-              {/* Accent line */}
-              <div className={`absolute top-0 left-0 right-0 h-1 bg-${bereich.color}`} />
               
               {/* Icon */}
               <motion.div

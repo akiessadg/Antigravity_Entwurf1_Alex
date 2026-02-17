@@ -81,7 +81,7 @@ const FAQSection = () => {
               FAQ
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
-              Häufig gestellte Fragen
+              Häufig gestellte <span className="text-gradient">Fragen</span>
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
               Hier findest du Antworten auf die wichtigsten Fragen. 

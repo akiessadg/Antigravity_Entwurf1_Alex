@@ -97,8 +97,6 @@ const WhyUsSection = () => {
                 {reason.description}
               </p>
 
-              {/* Accent line at top */}
-              <div className="absolute top-0 left-8 right-8 h-[3px] rounded-b-full bg-primary/0 group-hover:bg-primary/60 transition-colors duration-300" />
             </motion.div>
           ))}
         </motion.div>
