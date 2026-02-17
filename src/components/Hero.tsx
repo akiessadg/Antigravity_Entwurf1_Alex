@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Play, Award, Users, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import heroImage from '@/assets/hero-education.jpg';
 
 const stats = [
   { icon: Users, value: '4.000+', label: 'Bildungsteilnehmende' },
@@ -12,13 +11,18 @@ const stats = [
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-      {/* Background Image with Overlay */}
+      {/* Background Video with Overlay */}
       <div className="absolute inset-0">
-        <img
-          src={heroImage}
-          alt="Gesundheitsausbildung an der Akademie der Gesundheit"
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
           className="w-full h-full object-cover"
-        />
+          poster=""
+        >
+          <source src="/videos/hero-video.mp4" type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/60" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
       </div>
@@ -85,7 +89,12 @@ const Hero = () => {
             className="flex flex-wrap gap-8 md:gap-12"
           >
             {stats.map((stat, index) => (
-              <div key={index} className="flex items-center gap-3">
+              <motion.div
+                key={index}
+                className="flex items-center gap-3"
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: 'spring', stiffness: 300 }}
+              >
                 <div className="w-12 h-12 rounded-xl bg-primary-foreground/10 backdrop-blur-sm flex items-center justify-center">
                   <stat.icon className="w-6 h-6 text-primary-foreground" />
                 </div>
@@ -97,7 +106,7 @@ const Hero = () => {
                     {stat.label}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>

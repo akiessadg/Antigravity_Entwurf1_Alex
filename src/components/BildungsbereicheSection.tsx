@@ -49,9 +49,7 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
+    transition: { staggerChildren: 0.1 },
   },
 };
 
@@ -96,15 +94,20 @@ const BildungsbereicheSection = () => {
             <motion.div
               key={bereich.id}
               variants={item}
-              className="group relative bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+              whileHover={{ y: -8, transition: { duration: 0.2 } }}
+              className="group relative bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-shadow overflow-hidden"
             >
               {/* Accent line */}
               <div className={`absolute top-0 left-0 right-0 h-1 bg-${bereich.color}`} />
               
               {/* Icon */}
-              <div className={`w-14 h-14 rounded-xl bg-${bereich.color}/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
+              <motion.div
+                className={`w-14 h-14 rounded-xl bg-${bereich.color}/10 flex items-center justify-center mb-5`}
+                whileHover={{ scale: 1.15, rotate: 5 }}
+                transition={{ type: 'spring', stiffness: 300 }}
+              >
                 <bereich.icon className={`w-7 h-7 text-${bereich.color}`} />
-              </div>
+              </motion.div>
 
               {/* Content */}
               <h3 className="font-display text-xl font-bold text-foreground mb-3">
