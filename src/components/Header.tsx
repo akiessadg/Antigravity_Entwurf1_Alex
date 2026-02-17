@@ -30,22 +30,62 @@ const megaMenuData = [
     color: 'weiterbildung' as const,
     icon: BookOpen,
     description: 'Fort- und Weiterbildungen für Fachkräfte',
-    children: [
-      { label: 'Pflege', href: '#' },
-      { label: 'DKG-Weiterbildung', href: '#' },
-      { label: 'Notfallpflege', href: '#' },
-      { label: 'Notfallmedizin', href: '#' },
-      { label: 'Simulationstraining', href: '#' },
-      { label: 'Therapieberufe', href: '#' },
-      { label: 'Wundexpert:in', href: '#' },
-      { label: 'Hygienebeauftragte:r', href: '#' },
-      { label: 'Intensiv- & Anästhesiepflege', href: '#' },
-      { label: 'Anästhesie- & OP-Assistenz', href: '#' },
-      { label: 'MTR-Fortbildung', href: '#' },
-      { label: 'Pflegebasiskurs', href: '#' },
-      { label: 'Ambulantes Operieren (MFA)', href: '#' },
-      { label: 'Inhouse Seminare', href: '#' },
+    groups: [
+      {
+        groupLabel: 'Pflege',
+        children: [
+          { label: 'Berufspädagogische Weiterbildung für Praxisanleitende', href: '#' },
+          { label: 'Berufspädagogische Fortbildung für Praxisanleitende', href: '#' },
+          { label: 'Palliative Care', href: '#' },
+          { label: 'Pflegebasiskurs', href: '#' },
+          { label: 'Betreuungsassistenz', href: '#' },
+          { label: 'Betreuungsassistenz-Pflichtfortbildung', href: '#' },
+        ],
+      },
+      {
+        groupLabel: 'DKG-Weiterbildung',
+        children: [
+          { label: 'Notfallpflege (DKG)', href: '#' },
+          { label: 'Intensiv- und Anästhesiepflege (DKG)', href: '#' },
+          { label: 'Leitung einer Station / eines Bereiches (DKG)', href: '#' },
+          { label: 'Pflege in der Onkologie (DKG)', href: '#' },
+          { label: 'Pflege in der Psychiatrie, Psychosomatik und Psychotherapie (DKG)', href: '#' },
+          { label: 'Praxisanleitung (DKG)', href: '#' },
+        ],
+      },
+      {
+        groupLabel: 'Notfallmedizin',
+        children: [
+          { label: 'Fachlehrgang Rettungssanitäter:in', href: '#' },
+          { label: 'Rettungssanitäter:in Prüfung', href: '#' },
+          { label: 'Prehospital Poly Trauma Management', href: '#' },
+          { label: 'Refresher Poly Trauma Management', href: '#' },
+          { label: 'Pediatric Advanced Life Support (PALS)', href: '#' },
+          { label: 'Gynäkologische Notfälle', href: '#' },
+          { label: 'Gefahrensituationen im Rettungsdienst', href: '#' },
+          { label: 'Saarower Fortbildungswoche', href: '#' },
+          { label: 'Organisatorische:r Einsatzleiter:in', href: '#' },
+          { label: 'Refresher Rettungssanitäter:in', href: '#' },
+          { label: 'Refresher Praxisanleiter:in Notfallsanitäter:in', href: '#' },
+          { label: 'Notfallschulungen für Kliniken und Praxen', href: '#' },
+        ],
+      },
+      {
+        groupLabel: 'Weitere Angebote',
+        children: [
+          { label: 'Simulationstraining', href: '#' },
+          { label: 'Therapieberufe', href: '#' },
+          { label: 'MTR-Fortbildung', href: '#' },
+          { label: 'Anästhesie- & OP-Assistenz', href: '#' },
+          { label: 'Hygienebeauftragte:r im Gesundheitswesen', href: '#' },
+          { label: 'DEKRA® Wundexpert:in', href: '#' },
+          { label: 'Intensiv- und Anästhesiepflege', href: '#' },
+          { label: 'Inhouse Seminare', href: '#' },
+          { label: 'Ambulantes Operieren für MFA', href: '#' },
+        ],
+      },
     ],
+    children: [], // kept for type compat
   },
   {
     label: 'Hochschule',
@@ -285,18 +325,42 @@ const Header = () => {
                       </div>
 
                       {/* Links grid */}
-                      <div className="lg:col-span-3 grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                        {item.children.map((child) => (
-                          <a
-                            key={child.label}
-                            href={child.href}
-                            className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-accent transition-colors group"
-                          >
-                            <span className={`w-1.5 h-1.5 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
-                            <span className="text-sm font-medium text-foreground">{child.label}</span>
-                            <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all ml-auto" />
-                          </a>
-                        ))}
+                      <div className="lg:col-span-3">
+                        {'groups' in item && item.groups && item.groups.length > 0 ? (
+                          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-h-[60vh] overflow-y-auto">
+                            {item.groups.map((group: { groupLabel: string; children: { label: string; href: string }[] }) => (
+                              <div key={group.groupLabel}>
+                                <h4 className={`text-xs font-bold uppercase tracking-wider text-${item.color} mb-2 px-2`}>{group.groupLabel}</h4>
+                                <div className="space-y-0.5">
+                                  {group.children.map((child) => (
+                                    <a
+                                      key={child.label}
+                                      href={child.href}
+                                      className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-accent transition-colors group text-sm text-foreground"
+                                    >
+                                      <span className={`w-1 h-1 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 shrink-0`} />
+                                      <span className="font-medium leading-tight">{child.label}</span>
+                                    </a>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                            {item.children.map((child) => (
+                              <a
+                                key={child.label}
+                                href={child.href}
+                                className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-accent transition-colors group"
+                              >
+                                <span className={`w-1.5 h-1.5 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
+                                <span className="text-sm font-medium text-foreground">{child.label}</span>
+                                <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all ml-auto" />
+                              </a>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -337,16 +401,34 @@ const Header = () => {
                           className="overflow-hidden"
                         >
                           <div className="pl-10 pb-2 space-y-1">
-                            {item.children.map((child) => (
-                              <a
-                                key={child.label}
-                                href={child.href}
-                                className="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                              >
-                                {child.label}
-                              </a>
-                            ))}
+                            {'groups' in item && item.groups && item.groups.length > 0 ? (
+                              item.groups.map((group: { groupLabel: string; children: { label: string; href: string }[] }) => (
+                                <div key={group.groupLabel} className="mb-2">
+                                  <span className="block px-4 py-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">{group.groupLabel}</span>
+                                  {group.children.map((child) => (
+                                    <a
+                                      key={child.label}
+                                      href={child.href}
+                                      className="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                                      onClick={() => setIsMobileMenuOpen(false)}
+                                    >
+                                      {child.label}
+                                    </a>
+                                  ))}
+                                </div>
+                              ))
+                            ) : (
+                              item.children.map((child) => (
+                                <a
+                                  key={child.label}
+                                  href={child.href}
+                                  className="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                                  onClick={() => setIsMobileMenuOpen(false)}
+                                >
+                                  {child.label}
+                                </a>
+                              ))
+                            )}
                           </div>
                         </motion.div>
                       )}

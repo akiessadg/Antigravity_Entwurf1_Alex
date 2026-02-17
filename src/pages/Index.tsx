@@ -22,14 +22,14 @@ const Index = () => {
       {/* Hero section */}
       <Hero />
       
+      {/* Bildungsbereiche - main navigation cards */}
+      <BildungsbereicheSection />
+      
       {/* Warum Wir - USPs */}
       <WhyUsSection />
 
       {/* Kooperationspartner Slider */}
       <PartnerSlider />
-      
-      {/* Bildungsbereiche - main navigation cards */}
-      <BildungsbereicheSection />
       
       {/* Testimonials */}
       <TestimonialsSection />
