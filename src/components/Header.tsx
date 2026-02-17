@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Phone, Mail, MapPin, ChevronDown, ChevronRight, GraduationCap, BookOpen, School, Globe, Building2, FileText, Users, ExternalLink } from 'lucide-react';
+import { Menu, X, Phone, Mail, ChevronDown, ChevronRight, GraduationCap, BookOpen, School, Globe, Users, ExternalLink, LogIn } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import adgLogo from '@/assets/adg-logo.png';
 
@@ -13,13 +13,15 @@ const megaMenuData = [
     description: 'Berufliche Ausbildungen im Gesundheitswesen',
     children: [
       { label: 'Pflegefachfrau/-mann', href: '#' },
-      { label: 'Physiotherapie', href: '#' },
-      { label: 'Ergotherapie', href: '#' },
-      { label: 'OTA / ATA', href: '#' },
-      { label: 'Logopädie', href: '#' },
-      { label: 'Diätassistenz', href: '#' },
+      { label: 'Pflegefachassistent:in', href: '#' },
+      { label: 'Operationstechnische:r Assistent:in', href: '#' },
+      { label: 'Anästhesietechnische:r Assistent:in', href: '#' },
+      { label: 'Medizinische Technolog:in für Radiologie (MTR)', href: '#' },
+      { label: 'Physiotherapeut:in', href: '#' },
+      { label: 'Ergotherapeut:in', href: '#' },
+      { label: 'Logopäde:in', href: '#' },
       { label: 'Notfallsanitäter:in', href: '#' },
-      { label: 'Hebamme / Entbindungspfleger', href: '#' },
+      { label: 'Altenpflegehilfe', href: '#' },
     ],
   },
   {
@@ -29,12 +31,20 @@ const megaMenuData = [
     icon: BookOpen,
     description: 'Fort- und Weiterbildungen für Fachkräfte',
     children: [
-      { label: 'Wundexperte ICW', href: '#' },
-      { label: 'Praxisanleitung', href: '#' },
+      { label: 'Pflege', href: '#' },
+      { label: 'DKG-Weiterbildung', href: '#' },
+      { label: 'Notfallpflege', href: '#' },
+      { label: 'Notfallmedizin', href: '#' },
+      { label: 'Simulationstraining', href: '#' },
+      { label: 'Therapieberufe', href: '#' },
+      { label: 'Wundexpert:in', href: '#' },
+      { label: 'Hygienebeauftragte:r', href: '#' },
       { label: 'Intensiv- & Anästhesiepflege', href: '#' },
-      { label: 'OP-Pflege', href: '#' },
-      { label: 'Hygienebeauftragte/r', href: '#' },
-      { label: 'Palliative Care', href: '#' },
+      { label: 'Anästhesie- & OP-Assistenz', href: '#' },
+      { label: 'MTR-Fortbildung', href: '#' },
+      { label: 'Pflegebasiskurs', href: '#' },
+      { label: 'Ambulantes Operieren (MFA)', href: '#' },
+      { label: 'Inhouse Seminare', href: '#' },
     ],
   },
   {
@@ -44,9 +54,8 @@ const megaMenuData = [
     icon: School,
     description: 'Hochschulische Ausbildung & duales Studium',
     children: [
-      { label: 'Pflege (B.Sc.)', href: '#' },
-      { label: 'Physiotherapie (B.Sc.)', href: '#' },
-      { label: 'Gesundheitsmanagement', href: '#' },
+      { label: 'Dualer Studiengang Hebamme (B.Sc.)', href: '#' },
+      { label: 'Dualer Studiengang Pflege (B.Sc.)', href: '#' },
     ],
   },
   {
@@ -56,17 +65,24 @@ const megaMenuData = [
     icon: Globe,
     description: 'Qualifizierung internationaler Fachkräfte',
     children: [
-      { label: 'Anerkennungsverfahren', href: '#' },
-      { label: 'Qualifizierungskurse', href: '#' },
-      { label: 'Sprachförderung', href: '#' },
+      { label: 'Pflege', href: '#' },
+      { label: 'Physiotherapie', href: '#' },
+      { label: 'Ergotherapie', href: '#' },
+      { label: 'Anästhesie- & OP-Assistenz', href: '#' },
     ],
   },
 ];
 
 const secondaryLinks = [
-  { label: 'Institute', href: '#institute', icon: Building2 },
-  { label: 'Über uns', href: '#ueber-uns', icon: Users },
-  { label: 'Bildungskonzept', href: '#bildungskonzept', icon: FileText },
+  {
+    label: 'Über uns',
+    href: '#ueber-uns',
+    icon: Users,
+    children: [
+      { label: 'Institute', href: '#institute' },
+      { label: 'Bildungskonzept', href: '#bildungskonzept' },
+    ],
+  },
 ];
 
 const Header = () => {
@@ -74,7 +90,9 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
+  const [activeSecondary, setActiveSecondary] = useState<string | null>(null);
   const megaTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const secondaryTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -85,10 +103,21 @@ const Header = () => {
   const openMega = (label: string) => {
     if (megaTimeout.current) clearTimeout(megaTimeout.current);
     setActiveMega(label);
+    setActiveSecondary(null);
   };
 
   const closeMega = () => {
     megaTimeout.current = setTimeout(() => setActiveMega(null), 150);
+  };
+
+  const openSecondary = (label: string) => {
+    if (secondaryTimeout.current) clearTimeout(secondaryTimeout.current);
+    setActiveSecondary(label);
+    setActiveMega(null);
+  };
+
+  const closeSecondary = () => {
+    secondaryTimeout.current = setTimeout(() => setActiveSecondary(null), 150);
   };
 
   return (
@@ -107,9 +136,9 @@ const Header = () => {
             </a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="#standorte" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <MapPin className="w-4 h-4" />
-              <span>Standorte Berlin & Brandenburg</span>
+            <a href="#mitgliederbereich" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <LogIn className="w-4 h-4" />
+              <span>Mitgliederbereich</span>
             </a>
           </div>
         </div>
@@ -157,13 +186,47 @@ const Header = () => {
             ))}
 
             {secondaryLinks.map((link) => (
-              <a
+              <div
                 key={link.label}
-                href={link.href}
-                className="px-4 py-2.5 rounded-lg font-medium text-foreground hover:bg-accent transition-colors"
+                className="relative"
+                onMouseEnter={() => openSecondary(link.label)}
+                onMouseLeave={closeSecondary}
               >
-                {link.label}
-              </a>
+                <a
+                  href={link.href}
+                  className={`flex items-center gap-1.5 px-4 py-2.5 rounded-lg font-medium text-foreground transition-colors ${
+                    activeSecondary === link.label ? 'bg-accent' : 'hover:bg-accent'
+                  }`}
+                >
+                  {link.label}
+                  {link.children && <ChevronDown className={`w-4 h-4 opacity-50 transition-transform ${activeSecondary === link.label ? 'rotate-180' : ''}`} />}
+                </a>
+
+                {/* Dropdown for secondary links */}
+                <AnimatePresence>
+                  {activeSecondary === link.label && link.children && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute top-full left-0 mt-1 bg-card border border-border rounded-xl shadow-lg z-50 min-w-[200px] py-2"
+                      onMouseEnter={() => openSecondary(link.label)}
+                      onMouseLeave={closeSecondary}
+                    >
+                      {link.children.map((child) => (
+                        <a
+                          key={child.label}
+                          href={child.href}
+                          className="block px-4 py-2.5 text-sm font-medium text-foreground hover:bg-accent transition-colors"
+                        >
+                          {child.label}
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             ))}
           </nav>
 
@@ -291,16 +354,46 @@ const Header = () => {
                   </div>
                 ))}
 
+                {/* Über uns with sub-items in mobile */}
                 {secondaryLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="flex items-center gap-3 px-4 py-3 rounded-lg font-medium text-foreground hover:bg-accent transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <link.icon className="w-4 h-4 text-muted-foreground" />
-                    {link.label}
-                  </a>
+                  <div key={link.label}>
+                    <button
+                      onClick={() => setExpandedMobile(expandedMobile === link.label ? null : link.label)}
+                      className="w-full flex items-center justify-between px-4 py-3 rounded-lg font-medium text-foreground hover:bg-accent transition-colors"
+                    >
+                      <span className="flex items-center gap-3">
+                        <link.icon className="w-4 h-4 text-muted-foreground" />
+                        {link.label}
+                      </span>
+                      {link.children && <ChevronDown className={`w-4 h-4 transition-transform ${expandedMobile === link.label ? 'rotate-180' : ''}`} />}
+                    </button>
+                    {link.children && (
+                      <AnimatePresence>
+                        {expandedMobile === link.label && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.2 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pl-10 pb-2 space-y-1">
+                              {link.children.map((child) => (
+                                <a
+                                  key={child.label}
+                                  href={child.href}
+                                  className="block px-4 py-2 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
+                                  onClick={() => setIsMobileMenuOpen(false)}
+                                >
+                                  {child.label}
+                                </a>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    )}
+                  </div>
                 ))}
 
                 <div className="flex flex-col gap-2 pt-4 border-t border-border">
