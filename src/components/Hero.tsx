@@ -18,13 +18,14 @@ const Hero = () => {
           muted
           loop
           playsInline
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover scale-[1.3]"
           poster=""
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
+        {/* Dezentes graues Overlay – links intensiver, rechts transparent */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#7c7c7b]/85 via-[#7c7c7b]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#7c7c7b]/30 via-transparent to-transparent" />
       </div>
 
       {/* Content */}
