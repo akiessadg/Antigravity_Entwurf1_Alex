@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
 
 const faqCategories = [
-  { id: 'allgemein', label: 'Allgemein' },
-  { id: 'ausbildung', label: 'Ausbildung' },
-  { id: 'weiterbildung', label: 'Fort- und Weiterbildung' },
-  { id: 'studium', label: 'Studium' },
-  { id: 'anerkennung', label: 'Internationale Berufsanerkennung' },
+  { id: 'allgemein', label: 'Allgemein', color: 'primary' },
+  { id: 'ausbildung', label: 'Ausbildung', color: 'ausbildung' },
+  { id: 'weiterbildung', label: 'Fort- und Weiterbildung', color: 'weiterbildung' },
+  { id: 'studium', label: 'Studium', color: 'hochschule' },
+  { id: 'anerkennung', label: 'Internationale Berufsanerkennung', color: 'anerkennung' },
 ];
 
 const faqData: Record<string, { question: string; answer: string }[]> = {
@@ -108,7 +108,7 @@ const FAQSection = () => {
                 <motion.button
                   key={cat.id}
                   onClick={() => handleTabChange(cat.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     activeTab === cat.id
                       ? 'bg-primary text-primary-foreground shadow-md'
                       : 'bg-card text-muted-foreground hover:bg-accent hover:text-foreground'
@@ -116,6 +116,7 @@ const FAQSection = () => {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                 >
+                  <span className={`w-2 h-2 rounded-full ${activeTab === cat.id ? 'bg-primary-foreground' : `bg-${cat.color}`}`} />
                   {cat.label}
                 </motion.button>
               ))}

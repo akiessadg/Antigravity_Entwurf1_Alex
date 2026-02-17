@@ -68,7 +68,7 @@ const ContactSection = () => {
             Kontakt
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Wir sind <span className="text-gradient">für dich da</span>
+            Wir sind <span className="text-gradient">für dich</span> da
           </h2>
           <p className="text-lg text-muted-foreground">
             Hast du Fragen zu unseren Bildungsangeboten? Unser Beratungsteam hilft dir gerne weiter.
