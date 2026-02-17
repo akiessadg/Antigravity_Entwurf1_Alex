@@ -18,7 +18,7 @@ const Hero = () => {
           muted
           loop
           playsInline
-          className="w-full h-full object-cover scale-[1.3]"
+          className="w-full h-full object-cover scale-[1.6]"
           poster=""
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
