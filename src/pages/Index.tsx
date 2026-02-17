@@ -1,6 +1,7 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import TrustSection from '@/components/TrustSection';
+import WhyUsSection from '@/components/WhyUsSection';
 import BildungsbereicheSection from '@/components/BildungsbereicheSection';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import SocialFeedSection from '@/components/SocialFeedSection';
@@ -23,6 +24,9 @@ const Index = () => {
       
       {/* Trust signals - certifications & partners */}
       <TrustSection />
+      
+      {/* Warum Wir - USPs */}
+      <WhyUsSection />
       
       {/* Bildungsbereiche - main navigation cards */}
       <BildungsbereicheSection />
