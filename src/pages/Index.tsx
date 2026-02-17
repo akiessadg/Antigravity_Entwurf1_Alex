@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import GeometricBackground from '@/components/GeometricBackground';
 import WhyUsSection from '@/components/WhyUsSection';
 import PartnerSlider from '@/components/PartnerSlider';
 import BildungsbereicheSection from '@/components/BildungsbereicheSection';
@@ -12,7 +13,9 @@ import ScrollLine from '@/components/ScrollLine';
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      {/* Geometric background decorations */}
+      <GeometricBackground />
       {/* Signature scrolling line */}
       <ScrollLine />
       
