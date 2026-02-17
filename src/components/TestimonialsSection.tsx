@@ -47,7 +47,7 @@ const TestimonialsSection = () => {
             Erfahrungsberichte
           </span>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Was unsere Teilnehmenden sagen
+            Was unsere <span className="text-gradient">Teilnehmenden sagen</span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Echte Stimmen von Menschen, die ihre Karriere mit uns gestartet oder weiterentwickelt haben.
@@ -99,7 +99,7 @@ const TestimonialsSection = () => {
                 </div>
               </div>
 
-              <div className={`absolute bottom-0 left-8 right-8 h-1 bg-${testimonial.color} rounded-full`} />
+              
             </motion.div>
           ))}
         </div>

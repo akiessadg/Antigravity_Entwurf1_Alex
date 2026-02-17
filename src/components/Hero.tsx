@@ -24,8 +24,8 @@ const Hero = () => {
           <source src="/videos/hero-video.mp4" type="video/mp4" />
         </video>
         {/* Dezentes graues Overlay – links intensiver, rechts transparent */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#7c7c7b]/85 via-[#7c7c7b]/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#7c7c7b]/30 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#000000]/75 via-[#000000]/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/20 via-transparent to-transparent" />
       </div>
 
       {/* Content */}

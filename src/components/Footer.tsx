@@ -1,4 +1,5 @@
 import { Mail, Phone, MapPin, Instagram, Facebook, Youtube, Linkedin, ArrowUp } from 'lucide-react';
+import adgLogo from '@/assets/adg-logo.png';
 
 const footerLinks = {
   bildung: [
@@ -40,18 +41,8 @@ const Footer = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-primary-foreground flex items-center justify-center text-primary font-display font-bold text-xl">
-                AdG
-              </div>
-              <div>
-                <div className="font-display font-bold text-lg leading-tight">
-                  Akademie der Gesundheit
-                </div>
-                <div className="text-sm text-primary-foreground/70">
-                  Berlin/Brandenburg e.V.
-                </div>
-              </div>
+            <div className="mb-6">
+              <img src={adgLogo} alt="Akademie der Gesundheit e.V." className="h-12 brightness-0 invert" />
             </div>
             <p className="text-primary-foreground/80 mb-6 max-w-sm">
               Exzellente Bildung für die Gesundheitsberufe von morgen. 

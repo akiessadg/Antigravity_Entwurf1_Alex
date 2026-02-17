@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Phone, Mail, MapPin, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import adgLogo from '@/assets/adg-logo.png';
 
 const navItems = [
   { 
@@ -81,17 +82,7 @@ const Header = () => {
         <div className="container flex items-center justify-between h-20">
           {/* Logo */}
           <a href="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-display font-bold text-xl group-hover:scale-105 transition-transform">
-              AdG
-            </div>
-            <div className="hidden sm:block">
-              <div className="font-display font-bold text-lg text-foreground leading-tight">
-                Akademie der Gesundheit
-              </div>
-              <div className="text-xs text-muted-foreground">
-                Berlin/Brandenburg e.V.
-              </div>
-            </div>
+            <img src={adgLogo} alt="Akademie der Gesundheit e.V." className="h-12 group-hover:scale-105 transition-transform" />
           </a>
 
           {/* Desktop Navigation */}
