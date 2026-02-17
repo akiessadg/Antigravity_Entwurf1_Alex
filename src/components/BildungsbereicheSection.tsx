@@ -60,7 +60,7 @@ const item = {
 
 const BildungsbereicheSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-gradient-to-br from-weiterbildung/5 via-muted/30 to-anerkennung/5" id="bildungsbereiche">
+    <section className="py-20 lg:py-32 bg-muted/30" id="bildungsbereiche">
       <div className="container">
         {/* Section Header */}
         <motion.div
