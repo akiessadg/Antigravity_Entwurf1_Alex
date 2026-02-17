@@ -5,7 +5,6 @@ const testimonials = [
   {
     name: 'Sarah M.',
     role: 'Pflegeauszubildende',
-    image: null,
     rating: 5,
     text: 'Die Ausbildung an der Akademie hat mir nicht nur fachliches Wissen vermittelt, sondern auch meine Leidenschaft für den Pflegeberuf gestärkt. Die Dozenten sind super engagiert!',
     color: 'ausbildung',
@@ -13,7 +12,6 @@ const testimonials = [
   {
     name: 'Michael K.',
     role: 'Wundexperte ICW',
-    image: null,
     rating: 5,
     text: 'Die Weiterbildung zum Wundexperten war sehr praxisnah und hat mich beruflich weitergebracht. Die Zertifizierung öffnet viele Türen.',
     color: 'weiterbildung',
@@ -21,7 +19,6 @@ const testimonials = [
   {
     name: 'Dr. Lisa Weber',
     role: 'Studienabsolventin',
-    image: null,
     rating: 5,
     text: 'Das duale Studium war die beste Entscheidung. Ich konnte Theorie und Praxis perfekt verbinden und hatte gleichzeitig finanzielle Sicherheit.',
     color: 'hochschule',
@@ -29,7 +26,6 @@ const testimonials = [
   {
     name: 'Ana Rodriguez',
     role: 'Internationale Pflegekraft',
-    image: null,
     rating: 5,
     text: 'Dank der Unterstützung bei der Anerkennung meines Abschlusses arbeite ich jetzt als anerkannte Pflegefachkraft in Berlin. Vielen Dank!',
     color: 'anerkennung',
@@ -40,7 +36,6 @@ const TestimonialsSection = () => {
   return (
     <section className="py-20 lg:py-32 bg-muted/30" id="bewertungen">
       <div className="container">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,7 +54,6 @@ const TestimonialsSection = () => {
           </p>
         </motion.div>
 
-        {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {testimonials.map((testimonial, index) => (
             <motion.div
@@ -68,26 +62,31 @@ const TestimonialsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="relative bg-card rounded-2xl p-8 shadow-card"
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="relative bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-shadow"
             >
-              {/* Quote icon */}
               <div className={`absolute top-6 right-6 w-12 h-12 rounded-full bg-${testimonial.color}/10 flex items-center justify-center`}>
                 <Quote className={`w-6 h-6 text-${testimonial.color}`} />
               </div>
 
-              {/* Rating */}
               <div className="flex gap-1 mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + i * 0.08 }}
+                  >
+                    <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  </motion.div>
                 ))}
               </div>
 
-              {/* Text */}
               <p className="text-foreground text-lg leading-relaxed mb-6">
                 "{testimonial.text}"
               </p>
 
-              {/* Author */}
               <div className="flex items-center gap-4">
                 <div className={`w-12 h-12 rounded-full bg-${testimonial.color}/20 flex items-center justify-center`}>
                   <span className={`font-display font-bold text-lg text-${testimonial.color}`}>
@@ -100,7 +99,6 @@ const TestimonialsSection = () => {
                 </div>
               </div>
 
-              {/* Accent border */}
               <div className={`absolute bottom-0 left-8 right-8 h-1 bg-${testimonial.color} rounded-full`} />
             </motion.div>
           ))}

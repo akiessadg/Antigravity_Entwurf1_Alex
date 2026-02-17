@@ -1,34 +1,41 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Clock, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Clock, ArrowRight, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const contactInfo = [
-  {
-    icon: Phone,
-    label: 'Telefon',
-    value: '030 334 70',
-    href: 'tel:+493033470',
-  },
-  {
-    icon: Mail,
-    label: 'E-Mail',
-    value: 'info@gesundheit-akademie.de',
-    href: 'mailto:info@gesundheit-akademie.de',
-  },
-  {
-    icon: Clock,
-    label: 'Öffnungszeiten',
-    value: 'Mo-Fr: 08:00 - 16:00 Uhr',
-    href: null,
-  },
-];
+const emailRouting: Record<string, string> = {
+  ausbildung: 'ausbildung@gesundheit-akademie.de',
+  weiterbildung: 'weiterbildung@gesundheit-akademie.de',
+  hochschule: 'hochschule@gesundheit-akademie.de',
+  anerkennung: 'anerkennung@gesundheit-akademie.de',
+  sonstiges: 'info@gesundheit-akademie.de',
+};
 
 const locations = [
-  'Campus Berlin-Buch',
-  'Campus Bad Saarow',
-  'Campus Eberswalde',
-  'Campus Bernau',
+  {
+    name: 'Campus Berlin-Buch',
+    address: 'Schwanebecker Chaussee 4e, 13125 Berlin',
+    phone: '030 334 70',
+    email: 'berlin-buch@gesundheit-akademie.de',
+  },
+  {
+    name: 'Campus Bad Saarow',
+    address: 'Pieskower Str. 33, 15526 Bad Saarow',
+    phone: '033631 73 40',
+    email: 'bad-saarow@gesundheit-akademie.de',
+  },
+  {
+    name: 'Campus Eberswalde',
+    address: 'Schicklerstr. 20, 16225 Eberswalde',
+    phone: '03334 23 180',
+    email: 'eberswalde@gesundheit-akademie.de',
+  },
+  {
+    name: 'Campus Bernau',
+    address: 'Ladeburger Str. 17, 16321 Bernau',
+    phone: '03338 70 45 0',
+    email: 'bernau@gesundheit-akademie.de',
+  },
 ];
 
 const ContactSection = () => {
@@ -42,91 +49,119 @@ const ContactSection = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    const targetEmail = emailRouting[formData.subject] || emailRouting.sonstiges;
+    console.log(`Form submitted → routed to: ${targetEmail}`, formData);
   };
 
   return (
     <section className="py-20 lg:py-32 bg-background" id="kontakt">
       <div className="container">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-          {/* Contact Info */}
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto mb-16"
+        >
+          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
+            Kontakt
+          </span>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+            Wir sind für dich da
+          </h2>
+          <p className="text-lg text-muted-foreground">
+            Hast du Fragen zu unseren Bildungsangeboten? Unser Beratungsteam hilft dir gerne weiter.
+          </p>
+        </motion.div>
+
+        {/* Location Cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+          {locations.map((loc, index) => (
+            <motion.div
+              key={loc.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.08 }}
+              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              className="bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-shadow"
+            >
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <Building2 className="w-5 h-5 text-primary" />
+              </div>
+              <h3 className="font-display font-bold text-foreground mb-2">{loc.name}</h3>
+              <div className="space-y-2 text-sm text-muted-foreground">
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary/60" />
+                  <span>{loc.address}</span>
+                </div>
+                <a href={`tel:${loc.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-primary transition-colors">
+                  <Phone className="w-4 h-4 flex-shrink-0 text-primary/60" />
+                  <span>{loc.phone}</span>
+                </a>
+                <a href={`mailto:${loc.email}`} className="flex items-center gap-2 hover:text-primary transition-colors">
+                  <Mail className="w-4 h-4 flex-shrink-0 text-primary/60" />
+                  <span className="truncate">{loc.email}</span>
+                </a>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Contact Form + Info */}
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+          {/* Info sidebar */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
+            className="lg:col-span-2 space-y-4"
           >
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
-              Kontakt
-            </span>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-              Wir sind für dich da
-            </h2>
-            <p className="text-lg text-muted-foreground mb-10">
-              Hast du Fragen zu unseren Bildungsangeboten? Unser Beratungsteam hilft dir gerne weiter.
-            </p>
-
-            {/* Contact Methods */}
-            <div className="space-y-4 mb-10">
-              {contactInfo.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-4 p-4 rounded-xl bg-muted/50 hover:bg-muted transition-colors"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <item.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <div className="text-sm text-muted-foreground">{item.label}</div>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="font-semibold text-foreground hover:text-primary transition-colors"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <div className="font-semibold text-foreground">{item.value}</div>
-                    )}
-                  </div>
+            {[
+              { icon: Phone, label: 'Telefon', value: '030 334 70', href: 'tel:+493033470' },
+              { icon: Mail, label: 'E-Mail', value: 'info@gesundheit-akademie.de', href: 'mailto:info@gesundheit-akademie.de' },
+              { icon: Clock, label: 'Öffnungszeiten', value: 'Mo-Fr: 08:00 - 16:00 Uhr', href: null },
+            ].map((item, index) => (
+              <motion.div
+                key={index}
+                className="flex items-center gap-4 p-4 rounded-xl bg-muted/50 hover:bg-muted transition-colors"
+                whileHover={{ x: 4 }}
+                transition={{ type: 'spring', stiffness: 300 }}
+              >
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <item.icon className="w-5 h-5 text-primary" />
                 </div>
-              ))}
-            </div>
+                <div>
+                  <div className="text-sm text-muted-foreground">{item.label}</div>
+                  {item.href ? (
+                    <a href={item.href} className="font-semibold text-foreground hover:text-primary transition-colors">
+                      {item.value}
+                    </a>
+                  ) : (
+                    <div className="font-semibold text-foreground">{item.value}</div>
+                  )}
+                </div>
+              </motion.div>
+            ))}
 
-            {/* Locations */}
-            <div>
-              <h3 className="font-display font-semibold text-foreground mb-4 flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-primary" />
-                Unsere Standorte
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {locations.map((location, index) => (
-                  <a
-                    key={index}
-                    href="#standorte"
-                    className="px-4 py-2 rounded-lg bg-muted/50 text-foreground hover:bg-primary hover:text-primary-foreground transition-colors text-sm font-medium"
-                  >
-                    {location}
-                  </a>
-                ))}
-                <a
-                  href="#standorte"
-                  className="px-4 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground transition-colors text-sm font-medium flex items-center gap-1"
-                >
-                  Alle Standorte
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
+            {/* Email routing info */}
+            <div className="p-4 rounded-xl bg-primary/5 border border-primary/10">
+              <p className="text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground block mb-1">Intelligentes Routing</span>
+                Deine Nachricht wird je nach Betreff automatisch an die zuständige Abteilung weitergeleitet.
+              </p>
             </div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
+            className="lg:col-span-3"
           >
             <div className="bg-card rounded-2xl p-8 shadow-card">
               <h3 className="font-display text-xl font-bold text-foreground mb-6">
@@ -135,88 +170,51 @@ const ContactSection = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                      Name *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
-                      placeholder="Dein Name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    />
+                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">Name *</label>
+                    <input type="text" id="name" required className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="Dein Name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                      E-Mail *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
-                      placeholder="deine@email.de"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    />
+                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">E-Mail *</label>
+                    <input type="email" id="email" required className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="deine@email.de" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} />
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">
-                      Telefon
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
-                      placeholder="Optional"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    />
+                    <label htmlFor="phone" className="block text-sm font-medium text-foreground mb-2">Telefon</label>
+                    <input type="tel" id="phone" className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" placeholder="Optional" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
                   </div>
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
-                      Betreff *
-                    </label>
-                    <select
-                      id="subject"
-                      required
-                      className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    >
+                    <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">Betreff *</label>
+                    <select id="subject" required className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })}>
                       <option value="">Bitte wählen</option>
                       <option value="ausbildung">Ausbildung</option>
-                      <option value="weiterbildung">Weiterbildung</option>
+                      <option value="weiterbildung">Fort- & Weiterbildung</option>
                       <option value="hochschule">Hochschule / Studium</option>
-                      <option value="anerkennung">Anerkennung</option>
+                      <option value="anerkennung">Internationale Berufsanerkennung</option>
                       <option value="sonstiges">Sonstiges</option>
                     </select>
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                    Nachricht *
-                  </label>
-                  <textarea
-                    id="message"
-                    required
-                    rows={5}
-                    className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors resize-none"
-                    placeholder="Wie können wir dir helfen?"
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  />
+                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">Nachricht *</label>
+                  <textarea id="message" required rows={5} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-colors resize-none" placeholder="Wie können wir dir helfen?" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} />
                 </div>
+
+                {/* Show target email based on subject */}
+                {formData.subject && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    className="text-sm text-muted-foreground flex items-center gap-2"
+                  >
+                    <ArrowRight className="w-4 h-4 text-primary" />
+                    Wird gesendet an: <span className="font-medium text-foreground">{emailRouting[formData.subject] || emailRouting.sonstiges}</span>
+                  </motion.div>
+                )}
+
                 <div className="text-sm text-muted-foreground">
                   Mit dem Absenden stimmst du unserer{' '}
-                  <a href="#datenschutz" className="text-primary hover:underline">
-                    Datenschutzerklärung
-                  </a>{' '}
-                  zu.
+                  <a href="#datenschutz" className="text-primary hover:underline">Datenschutzerklärung</a>{' '}zu.
                 </div>
                 <Button type="submit" variant="hero" size="lg" className="w-full">
                   <Send className="w-5 h-5" />

@@ -34,13 +34,15 @@ const TrustSection = () => {
             </h3>
             <div className="flex flex-wrap gap-3">
               {certifications.map((cert, index) => (
-                <div
+                <motion.div
                   key={index}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary/5 border border-primary/10"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary/5 border border-primary/10"
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  transition={{ type: 'spring', stiffness: 300 }}
                 >
                   <CheckCircle2 className="w-5 h-5 text-primary" />
                   <span className="font-medium text-foreground">{cert}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -57,12 +59,14 @@ const TrustSection = () => {
             </h3>
             <div className="flex flex-wrap gap-4">
               {partners.map((partner, index) => (
-                <div
+                <motion.div
                   key={index}
-                  className="px-5 py-3 rounded-lg bg-muted/50 border border-border hover:border-primary/30 hover:bg-primary/5 transition-colors cursor-pointer"
+                  className="px-5 py-3 rounded-full bg-muted/50 border border-border hover:border-primary/30 hover:bg-primary/5 transition-colors cursor-pointer"
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  transition={{ type: 'spring', stiffness: 300 }}
                 >
                   <span className="font-semibold text-foreground">{partner.name}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>

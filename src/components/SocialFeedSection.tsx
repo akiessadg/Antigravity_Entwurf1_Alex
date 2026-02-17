@@ -43,7 +43,6 @@ const SocialFeedSection = () => {
   return (
     <section className="py-20 lg:py-32 bg-background" id="social">
       <div className="container">
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -61,22 +60,23 @@ const SocialFeedSection = () => {
             Bleib auf dem Laufenden und erlebe den Alltag an unserer Akademie.
           </p>
           
-          {/* Social Links */}
           <div className="flex justify-center gap-4">
             {socialLinks.map((social, index) => (
-              <a
+              <motion.a
                 key={index}
                 href={social.href}
-                className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                className="w-12 h-12 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
                 aria-label={social.label}
+                whileHover={{ scale: 1.15, rotate: 5 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 300 }}
               >
                 <social.icon className="w-5 h-5" />
-              </a>
+              </motion.a>
             ))}
           </div>
         </motion.div>
 
-        {/* Social Feed Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {socialPosts.map((post, index) => (
             <motion.a
@@ -86,19 +86,17 @@ const SocialFeedSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group relative aspect-square rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-all"
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
+              className="group relative aspect-square rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover transition-shadow"
             >
-              {/* Image */}
               <img
                 src={post.image}
                 alt=""
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               
-              {/* Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               
-              {/* Content */}
               <div className="absolute inset-0 p-5 flex flex-col justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <div className="flex justify-between items-start">
                   <post.icon className="w-6 h-6 text-primary-foreground" />
@@ -109,7 +107,6 @@ const SocialFeedSection = () => {
                 </p>
               </div>
 
-              {/* Platform icon always visible */}
               <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-sm">
                 <post.icon className="w-5 h-5 text-foreground" />
               </div>
