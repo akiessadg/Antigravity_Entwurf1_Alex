@@ -51,7 +51,7 @@ const Hero = () => {
           >
             Deine Karriere im
             <span className="block">Gesundheitswesen</span>
-            <span className="block text-ausbildung-light">beginnt hier.</span>
+            <span className="block text-primary-light">beginnt hier.</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -72,8 +72,8 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row gap-4 mb-12"
           >
-            <Button variant="hero" size="xl" className="group bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-              Bildungsangebot entdecken
+            <Button variant="hero" size="xl" className="group">
+              Jetzt bewerben
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button variant="heroOutline" size="xl" className="group">
