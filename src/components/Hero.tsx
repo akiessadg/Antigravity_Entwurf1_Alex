@@ -49,7 +49,7 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-6"
           >
-            Deine Karriere im
+            Deine Ausbildung im
             <span className="block">Gesundheitswesen</span>
             <span className="block text-primary-light">beginnt hier.</span>
           </motion.h1>
