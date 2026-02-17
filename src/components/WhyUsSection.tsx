@@ -55,7 +55,7 @@ const item = {
 
 const WhyUsSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-gradient-to-br from-muted/40 via-background to-ausbildung/5" id="warum-wir">
+    <section className="py-20 lg:py-32 bg-gradient-to-br from-ausbildung/5 via-background to-hochschule/5" id="warum-wir">
       <div className="container">
         {/* Header */}
         <motion.div
