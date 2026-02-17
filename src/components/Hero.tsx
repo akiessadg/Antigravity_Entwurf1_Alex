@@ -61,7 +61,7 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg md:text-xl text-primary-foreground/90 max-w-xl mb-8 leading-relaxed"
           >
-            Die Akademie der Gesundheit Berlin/Brandenburg bietet exzellente Ausbildungen, 
+            Die Akademie der Gesundheit e.V. bietet exzellente Ausbildungen, 
             Weiterbildungen und Studiengänge für eine erfüllende Zukunft in der Gesundheitsbranche.
           </motion.p>
 
@@ -114,7 +114,7 @@ const Hero = () => {
       </div>
 
       {/* Decorative elements */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background via-background/60 to-transparent" />
     </section>
   );
 };

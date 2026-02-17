@@ -103,12 +103,12 @@ const FAQSection = () => {
           {/* FAQ Tabs + List */}
           <div className="lg:col-span-3">
             {/* Tabs */}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6">
               {faqCategories.map((cat) => (
                 <motion.button
                   key={cat.id}
                   onClick={() => handleTabChange(cat.id)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center justify-center gap-2 px-3 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                     activeTab === cat.id
                       ? 'bg-primary text-primary-foreground shadow-md'
                       : 'bg-card text-muted-foreground hover:bg-accent hover:text-foreground'
@@ -116,7 +116,7 @@ const FAQSection = () => {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                 >
-                  <span className={`w-2 h-2 rounded-full ${activeTab === cat.id ? 'bg-primary-foreground' : `bg-${cat.color}`}`} />
+                  <span className={`w-2 h-2 rounded-full flex-shrink-0 ${activeTab === cat.id ? 'bg-primary-foreground' : `bg-${cat.color}`}`} />
                   {cat.label}
                 </motion.button>
               ))}

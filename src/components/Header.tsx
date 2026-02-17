@@ -57,7 +57,7 @@ const megaMenuData = [
         groupLabel: 'Notfallmedizin',
         children: [
           { label: 'Fachlehrgang Rettungssanitäter:in', href: '#' },
-          { label: 'Rettungssanitäter:in Prüfung', href: '#' },
+          
           { label: 'Prehospital Poly Trauma Management', href: '#' },
           { label: 'Refresher Poly Trauma Management', href: '#' },
           { label: 'Pediatric Advanced Life Support (PALS)', href: '#' },
