@@ -66,7 +66,7 @@ const FAQSection = () => {
   };
 
   return (
-    <section className="py-20 lg:py-32 bg-muted/30" id="faq">
+    <section className="py-20 lg:py-32 bg-primary/5" id="faq">
       <div className="container">
         <div className="space-y-12">
           {/* Header */}
@@ -78,9 +78,9 @@ const FAQSection = () => {
             className="text-center max-w-3xl mx-auto"
           >
             <div className="flex items-center gap-3 justify-center mb-5">
-              <span className="h-px w-8 bg-primary/40" />
+              <span className="h-px w-8 bg-muted-foreground/30" />
               <span className="text-primary text-sm font-semibold uppercase tracking-wider">FAQ</span>
-              <span className="h-px w-8 bg-primary/40" />
+              <span className="h-px w-8 bg-muted-foreground/30" />
             </div>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
               Häufig gestellte <span className="text-primary">Fragen</span>
@@ -107,7 +107,7 @@ const FAQSection = () => {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                 >
-                  <span className={`w-2 h-2 rounded-[2px] flex-shrink-0 ${activeTab === cat.id ? 'bg-primary-foreground' : `bg-${cat.color}`}`} />
+                  <span className={`w-2 h-2 rounded-full flex-shrink-0 ${activeTab === cat.id ? 'bg-primary-foreground' : `bg-${cat.color}`}`} />
                   {cat.label}
                 </motion.button>
               ))}

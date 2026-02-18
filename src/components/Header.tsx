@@ -231,7 +231,7 @@ const Header = () => {
                       : `hover:bg-${item.color}/10 hover:text-${item.color}`
                   }`}
                 >
-                  <span className={`w-2 h-2 rounded-[2px] bg-${item.color}`} />
+                  <span className={`w-2 h-2 rounded-full bg-${item.color}`} />
                   {item.label}
                   <ChevronDown className={`w-4 h-4 opacity-50 transition-transform ${activeMega === item.label ? 'rotate-180' : ''}`} />
                 </a>
@@ -365,7 +365,7 @@ const Header = () => {
                                       href={child.href}
                                       className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-accent transition-colors group text-sm text-foreground"
                                     >
-                                      <span className={`w-1.5 h-1.5 rounded-[2px] bg-${item.color} opacity-60 group-hover:opacity-100 shrink-0`} />
+                                      <span className={`w-1.5 h-1.5 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 shrink-0`} />
                                       <span className="font-medium leading-tight">{child.label}</span>
                                     </a>
                                   ))}
@@ -381,7 +381,7 @@ const Header = () => {
                                 href={child.href}
                                 className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-accent transition-colors group"
                               >
-                                <span className={`w-1.5 h-1.5 rounded-[2px] bg-${item.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
+                                <span className={`w-1.5 h-1.5 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
                                 <span className="text-sm font-medium text-foreground">{child.label}</span>
                                 <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all ml-auto" />
                               </a>
@@ -413,7 +413,7 @@ const Header = () => {
                       className={`w-full flex items-center justify-between px-4 py-3 rounded-lg font-medium text-foreground hover:bg-${item.color}/10 transition-colors`}
                     >
                       <span className="flex items-center gap-3">
-                        <span className={`w-3 h-3 rounded-[2px] bg-${item.color}`} />
+                        <span className={`w-3 h-3 rounded-full bg-${item.color}`} />
                         {item.label}
                       </span>
                       <ChevronDown className={`w-4 h-4 transition-transform ${expandedMobile === item.label ? 'rotate-180' : ''}`} />
