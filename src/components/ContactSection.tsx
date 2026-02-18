@@ -91,7 +91,7 @@ const ContactSection = () => {
             Wir sind <span className="text-gradient">für dich</span> da
           </h2>
           <p className="text-lg text-muted-foreground">
-            Hast du Fragen zu unseren Bildungsangeboten? Unser Beratungsteam hilft dir gerne weiter.
+            Hast du Fragen zu unseren Bildungsangeboten? Unsere Beratungsteams helfen dir gerne weiter.
           </p>
         </motion.div>
 

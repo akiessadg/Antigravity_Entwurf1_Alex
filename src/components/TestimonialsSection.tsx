@@ -72,8 +72,8 @@ const TestimonialsSection = () => {
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
               className="relative bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-shadow"
             >
-              <div className="absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: `${accentColors[testimonial.color]}20` }}>
-                <Quote className="w-6 h-6" style={{ color: accentColors[testimonial.color] }} />
+               <div className="absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: `${accentColors[testimonial.color]}20` }}>
+                <Quote className="w-6 h-6 fill-current" style={{ color: accentColors[testimonial.color] }} />
               </div>
 
               <div className="flex gap-1 mb-4">
