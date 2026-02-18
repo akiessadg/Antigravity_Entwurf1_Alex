@@ -119,7 +119,7 @@ const BildungsbereicheSection = () => {
               <ul className="space-y-2 mb-6">
                 {bereich.highlights.map((highlight, idx) => (
                   <li key={idx} className="flex items-center gap-2 text-sm">
-                    <span className={`w-1.5 h-1.5 rounded-full bg-${bereich.color}`} />
+                    <span className={`w-1.5 h-1.5 rounded-[2px] bg-${bereich.color}`} />
                     <span className="text-foreground">{highlight}</span>
                   </li>
                 ))}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 
 const faqCategories = [
   { id: 'allgemein', label: 'Allgemein', color: 'primary' },
@@ -105,7 +105,7 @@ const FAQSection = () => {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                 >
-                  <span className={`w-2 h-2 rounded-full flex-shrink-0 ${activeTab === cat.id ? 'bg-primary-foreground' : `bg-${cat.color}`}`} />
+                  <span className={`w-2 h-2 rounded-[2px] flex-shrink-0 ${activeTab === cat.id ? 'bg-primary-foreground' : `bg-${cat.color}`}`} />
                   {cat.label}
                 </motion.button>
               ))}
@@ -119,7 +119,7 @@ const FAQSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="space-y-3"
+                className="space-y-3 max-w-[80%] mx-auto"
               >
                 {faqData[activeTab]?.map((faq, index) => (
                   <motion.div
@@ -175,18 +175,6 @@ const FAQSection = () => {
               </motion.a>
             </div>
 
-            {/* Contact hint */}
-            <div className="flex items-center justify-center gap-3 mt-8 p-4 rounded-xl bg-primary/5 border border-primary/10 max-w-md mx-auto">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <HelpCircle className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <div className="font-semibold text-foreground">Noch Fragen?</div>
-                <a href="#kontakt" className="text-sm text-primary hover:underline">
-                  Kontaktiere unsere Beratung →
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>
