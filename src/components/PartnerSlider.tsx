@@ -26,7 +26,7 @@ const PartnerSlider = () => {
   const doubled = [...partners, ...partners];
 
   return (
-    <section className="py-16 bg-background overflow-hidden">
+    <section className="pt-6 pb-16 bg-background overflow-hidden">
       <div>
         <h3 className="font-display text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6 text-center">
           Unsere Kooperationspartner
@@ -50,7 +50,7 @@ const PartnerSlider = () => {
             {doubled.map((partner, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 px-6 py-4 rounded-xl bg-white border border-border hover:border-primary/30 transition-colors cursor-pointer flex items-center justify-center h-20"
+                className="flex-shrink-0 px-6 py-4 rounded-xl bg-white hover:bg-primary/5 transition-colors cursor-pointer flex items-center justify-center h-20"
               >
                 <img
                   src={partner.logo}

@@ -71,7 +71,7 @@ const BildungsbereicheSection = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-            Finde den <span className="text-primary">passenden Weg</span> für deine Zukunft
+            Finde den passenden Weg für <span className="text-primary">deine Zukunft</span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Ob Ausbildung, Weiterbildung, Studium oder Berufsanerkennung – 

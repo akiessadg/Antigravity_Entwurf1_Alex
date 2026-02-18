@@ -168,7 +168,7 @@ const Header = () => {
   return (
     <>
       {/* Top bar */}
-      <div className="hidden lg:block bg-primary text-primary-foreground py-2">
+      <div className="hidden lg:block bg-primary/80 backdrop-blur-md text-primary-foreground py-2">
         <div className="container flex items-center justify-between text-sm">
           <div className="flex items-center gap-6">
             <a href="tel:+493033470" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -304,8 +304,8 @@ const Header = () => {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
-            <Button variant="outline" size="sm" className="h-9 px-4 text-sm">Kontakt</Button>
-            <Button variant="default" size="sm" className="h-9 px-4 text-sm">Jetzt bewerben</Button>
+            <Button variant="outline" size="sm" className="h-8 px-3 text-sm border">Kontakt</Button>
+            <Button variant="default" size="sm" className="h-8 px-3 text-sm">Jetzt bewerben</Button>
           </div>
 
           {/* Mobile menu button */}
