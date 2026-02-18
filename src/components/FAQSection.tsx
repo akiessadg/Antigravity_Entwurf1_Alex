@@ -68,42 +68,31 @@ const FAQSection = () => {
   return (
     <section className="py-20 lg:py-32 bg-muted/30" id="faq">
       <div className="container">
-        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+        <div className="space-y-12">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="lg:col-span-2"
+            className="text-center max-w-3xl mx-auto"
           >
             <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
               FAQ
             </span>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-secondary mb-6">
               Häufig gestellte <span className="text-gradient">Fragen</span>
             </h2>
-            <p className="text-lg text-muted-foreground mb-8">
+            <p className="text-lg text-muted-foreground">
               Hier findest du Antworten auf die wichtigsten Fragen. 
               Du hast weitere Fragen? Kontaktiere uns gerne!
             </p>
-            <div className="flex items-center gap-3 p-4 rounded-xl bg-primary/5 border border-primary/10">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                <HelpCircle className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <div className="font-semibold text-foreground">Noch Fragen?</div>
-                <a href="#kontakt" className="text-sm text-primary hover:underline">
-                  Kontaktiere unsere Beratung →
-                </a>
-              </div>
-            </div>
           </motion.div>
 
           {/* FAQ Tabs + List */}
-          <div className="lg:col-span-3">
+          <div>
             {/* Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 mb-6">
+            <div className="flex flex-wrap justify-center gap-2 mb-8">
               {faqCategories.map((cat) => (
                 <motion.button
                   key={cat.id}
@@ -175,14 +164,29 @@ const FAQSection = () => {
             </AnimatePresence>
 
             {/* Link to more FAQs */}
-            <motion.a
-              href={faqLinks[activeTab]}
-              className="inline-flex items-center gap-2 mt-6 text-primary font-medium hover:underline group"
-              whileHover={{ x: 4 }}
-            >
-              Alle Fragen zu „{faqCategories.find(c => c.id === activeTab)?.label}" ansehen
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </motion.a>
+            <div className="text-center mt-8">
+              <motion.a
+                href={faqLinks[activeTab]}
+                className="inline-flex items-center gap-2 text-primary font-medium hover:underline group"
+                whileHover={{ x: 4 }}
+              >
+                Alle Fragen zu „{faqCategories.find(c => c.id === activeTab)?.label}" ansehen
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </motion.a>
+            </div>
+
+            {/* Contact hint */}
+            <div className="flex items-center justify-center gap-3 mt-8 p-4 rounded-xl bg-primary/5 border border-primary/10 max-w-md mx-auto">
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                <HelpCircle className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <div className="font-semibold text-foreground">Noch Fragen?</div>
+                <a href="#kontakt" className="text-sm text-primary hover:underline">
+                  Kontaktiere unsere Beratung →
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -69,6 +69,12 @@ const TrustSection = () => {
                 </motion.div>
               ))}
             </div>
+            <a
+              href="#kooperationspartner"
+              className="inline-flex items-center gap-2 mt-4 text-primary font-medium text-sm hover:underline"
+            >
+              Alle Kooperationspartner →
+            </a>
           </motion.div>
         </div>
       </div>

@@ -67,7 +67,7 @@ const ContactSection = () => {
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
             Kontakt
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-secondary mb-6">
             Wir sind <span className="text-gradient">für dich</span> da
           </h2>
           <p className="text-lg text-muted-foreground">

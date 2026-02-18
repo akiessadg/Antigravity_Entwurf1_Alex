@@ -258,7 +258,7 @@ const Header = () => {
                         <a
                           key={child.label}
                           href={child.href}
-                          className="block px-4 py-2.5 text-sm font-medium text-foreground hover:bg-accent transition-colors"
+                          className="block px-4 py-2.5 mx-1 rounded-lg text-sm font-medium text-foreground hover:bg-accent transition-colors"
                         >
                           {child.label}
                         </a>
@@ -302,19 +302,14 @@ const Header = () => {
                 {megaMenuData
                   .filter((m) => m.label === activeMega)
                   .map((item) => (
-                    <div key={item.label} className="grid lg:grid-cols-4 gap-8">
-                      {/* Category header */}
-                      <div className="lg:col-span-1">
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className={`w-10 h-10 rounded-xl bg-${item.color}/10 flex items-center justify-center`}>
-                            <item.icon className={`w-5 h-5 text-${item.color}`} />
-                          </div>
-                          <div>
-                            <h3 className="font-display font-bold text-foreground">{item.label}</h3>
-                            <span className={`w-2 h-2 rounded-full bg-${item.color} inline-block`} />
-                          </div>
+                    <div key={item.label} className="grid lg:grid-cols-5 gap-8">
+                      {/* Category image placeholder */}
+                      <div className="hidden lg:block lg:col-span-1">
+                        <div className={`w-full aspect-[4/3] rounded-2xl bg-${item.color}/10 border border-${item.color}/20 flex flex-col items-center justify-center gap-3`}>
+                          <item.icon className={`w-10 h-10 text-${item.color}`} />
+                          <span className={`text-sm font-semibold text-${item.color}`}>{item.label}</span>
                         </div>
-                        <p className="text-sm text-muted-foreground mb-4">{item.description}</p>
+                        <p className="text-sm text-muted-foreground mt-4 mb-4">{item.description}</p>
                         <a
                           href={item.href}
                           className={`inline-flex items-center gap-2 text-sm font-medium text-${item.color} hover:underline`}
@@ -325,20 +320,20 @@ const Header = () => {
                       </div>
 
                       {/* Links grid */}
-                      <div className="lg:col-span-3">
+                      <div className="lg:col-span-4">
                         {'groups' in item && item.groups && item.groups.length > 0 ? (
                           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-h-[60vh] overflow-y-auto">
                             {item.groups.map((group: { groupLabel: string; children: { label: string; href: string }[] }) => (
                               <div key={group.groupLabel}>
-                                <h4 className={`text-xs font-bold uppercase tracking-wider text-${item.color} mb-2 px-2`}>{group.groupLabel}</h4>
+                                <h4 className={`text-xs font-bold uppercase tracking-wider text-${item.color} mb-3 px-3`}>{group.groupLabel}</h4>
                                 <div className="space-y-0.5">
                                   {group.children.map((child) => (
                                     <a
                                       key={child.label}
                                       href={child.href}
-                                      className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-accent transition-colors group text-sm text-foreground"
+                                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-accent transition-colors group text-sm text-foreground"
                                     >
-                                      <span className={`w-1 h-1 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 shrink-0`} />
+                                      <span className={`w-1.5 h-1.5 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 shrink-0`} />
                                       <span className="font-medium leading-tight">{child.label}</span>
                                     </a>
                                   ))}
@@ -347,12 +342,12 @@ const Header = () => {
                             ))}
                           </div>
                         ) : (
-                          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-1">
                             {item.children.map((child) => (
                               <a
                                 key={child.label}
                                 href={child.href}
-                                className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-accent transition-colors group"
+                                className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-accent transition-colors group"
                               >
                                 <span className={`w-1.5 h-1.5 rounded-full bg-${item.color} opacity-60 group-hover:opacity-100 transition-opacity`} />
                                 <span className="text-sm font-medium text-foreground">{child.label}</span>
