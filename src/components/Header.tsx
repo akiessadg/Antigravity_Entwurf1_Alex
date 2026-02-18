@@ -92,14 +92,14 @@ const megaMenuData = [
     href: '#hochschule',
     color: 'hochschule' as const,
     icon: School,
-    description: 'Hochschulische Ausbildung & duales Studium',
+    description: 'Akademische Ausbildung & duales Studium',
     children: [
       { label: 'Dualer Studiengang Hebamme (B.Sc.)', href: '#' },
       { label: 'Dualer Studiengang Pflege (B.Sc.)', href: '#' },
     ],
   },
   {
-    label: 'Anerkennung',
+    label: 'Internationale Anerkennung',
     href: '#anerkennung',
     color: 'anerkennung' as const,
     icon: Globe,
@@ -118,9 +118,14 @@ const secondaryLinks = [
     label: 'Über uns',
     href: '#ueber-uns',
     icon: Users,
+    isMega: true,
+    description: 'Erfahre mehr über die Akademie der Gesundheit',
     children: [
-      { label: 'Institute', href: '#institute' },
-      { label: 'Bildungskonzept', href: '#bildungskonzept' },
+      { label: 'Institute der Akademie', href: '#institute', description: 'Unsere spezialisierten Institute' },
+      { label: 'Bildungskonzept', href: '#bildungskonzept', description: 'Unser pädagogischer Ansatz' },
+      { label: 'Online Plattformen & Dienste', href: '#online-plattformen', description: 'Digitale Lern- und Serviceangebote' },
+      { label: 'News & Aktuelles', href: '#news', description: 'Neuigkeiten rund um die Akademie' },
+      { label: 'Karriere an der Akademie', href: '#karriere', description: 'Arbeiten bei der AdG' },
     ],
   },
 ];
@@ -242,7 +247,7 @@ const Header = () => {
                   {link.children && <ChevronDown className={`w-4 h-4 opacity-50 transition-transform ${activeSecondary === link.label ? 'rotate-180' : ''}`} />}
                 </a>
 
-                {/* Dropdown for secondary links */}
+                {/* Mega dropdown for Über uns */}
                 <AnimatePresence>
                   {activeSecondary === link.label && link.children && (
                     <motion.div
@@ -250,19 +255,38 @@ const Header = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 mt-1 bg-card border border-border rounded-xl shadow-lg z-50 min-w-[200px] py-2"
+                      className="fixed left-0 right-0 mt-1 bg-card border-t border-border shadow-lg z-50"
+                      style={{ top: 'auto' }}
                       onMouseEnter={() => openSecondary(link.label)}
                       onMouseLeave={closeSecondary}
                     >
-                      {link.children.map((child) => (
-                        <a
-                          key={child.label}
-                          href={child.href}
-                          className="block px-4 py-2.5 mx-1 rounded-lg text-sm font-medium text-foreground hover:bg-accent transition-colors"
-                        >
-                          {child.label}
-                        </a>
-                      ))}
+                      <div className="container py-8">
+                        <div className="grid lg:grid-cols-5 gap-8">
+                          {/* Info column */}
+                          <div className="hidden lg:block lg:col-span-1">
+                            <div className="w-full aspect-[4/3] rounded-2xl bg-accent/50 border border-border flex flex-col items-center justify-center gap-3">
+                              <Users className="w-10 h-10 text-primary" />
+                              <span className="text-sm font-semibold text-primary">Über uns</span>
+                            </div>
+                            <p className="text-sm text-muted-foreground mt-4">{link.description}</p>
+                          </div>
+                          {/* Links */}
+                          <div className="lg:col-span-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-1">
+                            {link.children.map((child) => (
+                              <a
+                                key={child.label}
+                                href={child.href}
+                                className="flex flex-col gap-1 px-4 py-3 rounded-lg hover:bg-accent transition-colors group"
+                              >
+                                <span className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{child.label}</span>
+                                {'description' in child && (
+                                  <span className="text-xs text-muted-foreground">{(child as any).description}</span>
+                                )}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -342,7 +366,7 @@ const Header = () => {
                             ))}
                           </div>
                         ) : (
-                          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-1">
+                          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-1">
                             {item.children.map((child) => (
                               <a
                                 key={child.label}
