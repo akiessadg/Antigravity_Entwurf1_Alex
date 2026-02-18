@@ -86,7 +86,7 @@ const PartnerSlider = () => {
             {doubled.map((partner, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 px-6 py-4 rounded-xl bg-muted/30 border border-border hover:border-primary/30 hover:bg-primary/5 transition-colors cursor-pointer flex items-center justify-center h-20"
+                className="flex-shrink-0 px-6 py-4 rounded-xl bg-white border border-border hover:border-primary/30 transition-colors cursor-pointer flex items-center justify-center h-20"
               >
                 <img
                   src={partner.logo}
