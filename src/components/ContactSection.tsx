@@ -119,6 +119,7 @@ const ContactSection = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-2 space-y-4"
           >
+            <h3 className="font-display text-xl font-bold text-secondary mb-2">Service Point</h3>
             {[
               { icon: Phone, label: 'Telefon', value: '030 334 70', href: 'tel:+493033470' },
               { icon: Mail, label: 'E-Mail', value: 'info@gesundheit-akademie.de', href: 'mailto:info@gesundheit-akademie.de' },
@@ -145,14 +146,6 @@ const ContactSection = () => {
                 </div>
               </motion.div>
             ))}
-
-            {/* Email routing info */}
-            <div className="p-4 rounded-xl bg-primary/5 border border-primary/10">
-              <p className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground block mb-1">Intelligentes Routing</span>
-                Deine Nachricht wird je nach Betreff automatisch an die zuständige Abteilung weitergeleitet.
-              </p>
-            </div>
           </motion.div>
 
           {/* Form */}
@@ -163,7 +156,33 @@ const ContactSection = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-3"
           >
-            <div className="bg-card rounded-2xl p-8 shadow-card">
+            <div className="bg-card rounded-2xl p-8 shadow-card relative">
+              {/* Routing info micro-animation connected to form */}
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.3 }}
+                className="mb-6 flex items-start gap-3 p-3 rounded-xl bg-primary/5 border border-primary/10"
+              >
+                <motion.div
+                  animate={{ rotate: [0, 10, -10, 0] }}
+                  transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
+                  className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <ArrowRight className="w-4 h-4 text-primary" />
+                </motion.div>
+                <div>
+                  <span className="text-sm font-semibold text-foreground">Intelligentes Routing</span>
+                  <p className="text-xs text-muted-foreground mt-0.5">Deine Nachricht wird je nach Betreff automatisch an die zuständige Abteilung weitergeleitet.</p>
+                </div>
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 4 }}
+                  className="w-2 h-2 rounded-full bg-primary flex-shrink-0 mt-2"
+                />
+              </motion.div>
+
               <h3 className="font-display text-xl font-bold text-foreground mb-6">
                 Kontaktformular
               </h3>
