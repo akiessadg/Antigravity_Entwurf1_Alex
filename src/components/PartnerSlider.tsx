@@ -26,7 +26,7 @@ const PartnerSlider = () => {
   const doubled = [...partners, ...partners];
 
   return (
-    <section className="py-16 bg-background border-y border-border overflow-hidden">
+    <section className="py-16 bg-background overflow-hidden">
       <div>
         <h3 className="font-display text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6 text-center">
           Unsere Kooperationspartner
