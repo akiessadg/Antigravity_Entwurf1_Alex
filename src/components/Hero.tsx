@@ -12,13 +12,13 @@ const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
       {/* Background Video with Overlay */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 -top-[80px]">
         <video
           autoPlay
           muted
           loop
           playsInline
-          className="w-full h-full object-cover scale-[1.3]"
+          className="w-full h-[calc(100%+80px)] object-cover scale-[1.3]"
           poster=""
         >
           <source src="/videos/hero-video.mp4" type="video/mp4" />
