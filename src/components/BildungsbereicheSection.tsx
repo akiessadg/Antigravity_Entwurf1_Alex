@@ -60,7 +60,7 @@ const item = {
 
 const BildungsbereicheSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-muted/30" id="bildungsbereiche">
+    <section className="py-20 lg:py-32 bg-primary/5" id="bildungsbereiche">
       <div className="container">
         {/* Section Header */}
         <motion.div
@@ -71,9 +71,9 @@ const BildungsbereicheSection = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <div className="flex items-center gap-3 justify-center mb-5">
-            <span className="h-px w-8 bg-primary/40" />
+            <span className="h-px w-8 bg-muted-foreground/30" />
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">Bildungsbereiche</span>
-            <span className="h-px w-8 bg-primary/40" />
+            <span className="h-px w-8 bg-muted-foreground/30" />
           </div>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
             Finde den <span className="text-primary">passenden Weg</span> für deine Zukunft
@@ -102,11 +102,11 @@ const BildungsbereicheSection = () => {
               
               {/* Icon */}
               <motion.div
-                className={`w-14 h-14 rounded-xl bg-${bereich.color}/10 flex items-center justify-center mb-5`}
+                className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5"
                 whileHover={{ scale: 1.15, rotate: 5 }}
                 transition={{ type: 'spring', stiffness: 300 }}
               >
-                <bereich.icon className={`w-7 h-7 text-${bereich.color}`} />
+                <bereich.icon className="w-7 h-7 text-primary" />
               </motion.div>
 
               {/* Content */}
@@ -121,7 +121,7 @@ const BildungsbereicheSection = () => {
               <ul className="space-y-2 mb-6">
                 {bereich.highlights.map((highlight, idx) => (
                   <li key={idx} className="flex items-center gap-2 text-sm">
-                    <span className={`w-1.5 h-1.5 rounded-[2px] bg-${bereich.color}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full bg-${bereich.color}`} />
                     <span className="text-foreground">{highlight}</span>
                   </li>
                 ))}

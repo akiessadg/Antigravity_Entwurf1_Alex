@@ -41,7 +41,7 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-muted/30" id="bewertungen">
+    <section className="py-20 lg:py-32 bg-primary/5" id="bewertungen">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -51,9 +51,9 @@ const TestimonialsSection = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <div className="flex items-center gap-3 justify-center mb-5">
-            <span className="h-px w-8 bg-primary/40" />
+            <span className="h-px w-8 bg-muted-foreground/30" />
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">Erfahrungsberichte</span>
-            <span className="h-px w-8 bg-primary/40" />
+            <span className="h-px w-8 bg-muted-foreground/30" />
           </div>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
             Was unsere <span className="text-primary">Teilnehmenden sagen</span>
@@ -74,8 +74,8 @@ const TestimonialsSection = () => {
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
               className="relative bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-shadow"
             >
-               <div className="absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: `${accentColors[testimonial.color]}20` }}>
-                <Quote className="w-6 h-6 fill-current" style={{ color: accentColors[testimonial.color] }} />
+               <div className="absolute top-6 right-6 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Quote className="w-6 h-6 text-primary fill-current" />
               </div>
 
               <div className="flex gap-1 mb-4">
@@ -97,8 +97,8 @@ const TestimonialsSection = () => {
               </p>
 
               <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-full bg-${testimonial.color}/20 flex items-center justify-center`}>
-                  <span className={`font-display font-bold text-lg text-${testimonial.color}`}>
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <span className="font-display font-bold text-lg text-primary">
                     {testimonial.name.charAt(0)}
                   </span>
                 </div>

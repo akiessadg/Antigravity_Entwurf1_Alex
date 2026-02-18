@@ -85,9 +85,9 @@ const ContactSection = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <div className="flex items-center gap-3 justify-center mb-5">
-            <span className="h-px w-8 bg-primary/40" />
+            <span className="h-px w-8 bg-muted-foreground/30" />
             <span className="text-primary text-sm font-semibold uppercase tracking-wider">Kontakt</span>
-            <span className="h-px w-8 bg-primary/40" />
+            <span className="h-px w-8 bg-muted-foreground/30" />
           </div>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
             Wir sind <span className="text-primary">für dich da</span>
