@@ -48,7 +48,7 @@ const itemVariants = {
 
 const WhyUsSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-background">
+    <section className="py-20 lg:pb-10 bg-background">
       <div className="container">
         {/* Header */}
         <motion.div
