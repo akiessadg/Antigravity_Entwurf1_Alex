@@ -78,7 +78,7 @@ const WhyUsSection = () => {
             <motion.div
               key={reason.title}
               variants={itemVariants}
-              className="group relative bg-primary/5 rounded-2xl p-8 border border-primary/10 card-interactive"
+              className="group relative bg-card rounded-2xl p-8 border border-border card-interactive"
             >
               {/* Icon */}
               <motion.div
