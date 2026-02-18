@@ -26,23 +26,6 @@ const ScrollLine = () => {
         }}
       />
       
-      {/* Glowing dot indicator */}
-      <motion.div
-        className="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary shadow-lg"
-        style={{
-          top: '5rem',
-          y: scrollYProgress.get() * (window.innerHeight - 200),
-          boxShadow: '0 0 20px hsl(var(--primary) / 0.5)',
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
     </div>
   );
 };

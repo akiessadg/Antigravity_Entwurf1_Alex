@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Phone, Mail, ChevronDown, ChevronRight, GraduationCap, BookOpen, School, Globe, Users, ExternalLink, LogIn } from 'lucide-react';
+import { Menu, X, Phone, Mail, ChevronDown, ChevronRight, GraduationCap, BookOpen, School, Globe, Users, ExternalLink, LogIn, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import adgLogo from '@/assets/adg-logo.png';
 
@@ -179,6 +179,14 @@ const Header = () => {
               <Mail className="w-4 h-4" />
               <span>info@gesundheit-akademie.de</span>
             </a>
+            <span className="flex items-center gap-1.5 text-primary-foreground/80">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>ICW anerkannt</span>
+            </span>
+            <span className="flex items-center gap-1.5 text-primary-foreground/80">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>AZAV zugelassen</span>
+            </span>
           </div>
           <div className="flex items-center gap-4">
             <a href="#mitgliederbereich" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
