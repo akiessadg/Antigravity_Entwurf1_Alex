@@ -77,11 +77,6 @@ const FAQSection = () => {
             transition={{ duration: 0.5 }}
             className="text-center max-w-3xl mx-auto"
           >
-            <div className="flex items-center gap-3 justify-center mb-5">
-              <span className="h-px w-8 bg-muted-foreground/30" />
-              <span className="text-primary text-sm font-semibold uppercase tracking-wider">FAQ</span>
-              <span className="h-px w-8 bg-muted-foreground/30" />
-            </div>
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
               Häufig gestellte <span className="text-primary">Fragen</span>
             </h2>

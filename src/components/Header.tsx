@@ -305,7 +305,7 @@ const Header = () => {
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
             <Button variant="outline" size="sm">Kontakt</Button>
-            <Button variant="hero" size="sm">Jetzt bewerben</Button>
+            <Button variant="default" size="sm">Jetzt bewerben</Button>
           </div>
 
           {/* Mobile menu button */}
