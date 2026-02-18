@@ -10,111 +10,116 @@ const stats = [
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-      {/* Background Video with Overlay */}
-      <div className="absolute inset-0 -top-[80px]">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-[calc(100%+80px)] object-cover object-right scale-[1.3]"
-          poster=""
-        >
-          <source src="/videos/hero-video.mp4" type="video/mp4" />
-        </video>
-        {/* Dezentes graues Overlay – links intensiver, rechts transparent */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#000000]/75 via-[#000000]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/20 via-transparent to-transparent" />
-      </div>
-
+    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-[hsl(var(--primary))]/10 via-background to-background">
       {/* Content */}
       <div className="container relative z-10 py-20 lg:py-32">
-        <div className="max-w-3xl">
-          {/* Trust Badge */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* Left Column - Text */}
+          <div>
+            {/* Trust Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6"
+            >
+              <Award className="w-4 h-4" />
+              <span>DKG-zertifiziert & staatlich anerkannt</span>
+            </motion.div>
+
+            {/* Main Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6"
+            >
+              Deine Karriere im
+              <span className="block">Gesundheitswesen</span>
+              <span className="block text-primary">beginnt hier.</span>
+            </motion.h1>
+
+            {/* Subheadline */}
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="text-lg md:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed"
+            >
+              Die Akademie der Gesundheit e.V. bietet exzellente Ausbildungen, 
+              Weiterbildungen und Studiengänge für eine erfüllende Zukunft in der Gesundheitsbranche.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-4 mb-12"
+            >
+              <Button variant="hero" size="xl" className="group">
+                Jetzt bewerben
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <Button variant="heroOutline" size="xl" className="group">
+                <Play className="w-5 h-5" />
+                Video ansehen
+              </Button>
+            </motion.div>
+
+            {/* Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="flex flex-wrap gap-8"
+            >
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={index}
+                  className="flex items-center gap-3"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ type: 'spring', stiffness: 300 }}
+                >
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <stat.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-display font-bold text-foreground">
+                      {stat.value}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {stat.label}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Right Column - Video */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 text-primary-foreground text-sm font-medium mb-6"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative"
           >
-            <Award className="w-4 h-4" />
-            <span>DKG-zertifiziert & staatlich anerkannt</span>
-          </motion.div>
-
-          {/* Main Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-6"
-          >
-            Deine Karriere im
-            <span className="block">Gesundheitswesen</span>
-            <span className="block text-primary-light">beginnt hier.</span>
-          </motion.h1>
-
-          {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-primary-foreground/90 max-w-xl mb-8 leading-relaxed"
-          >
-            Die Akademie der Gesundheit e.V. bietet exzellente Ausbildungen, 
-            Weiterbildungen und Studiengänge für eine erfüllende Zukunft in der Gesundheitsbranche.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 mb-12"
-          >
-            <Button variant="hero" size="xl" className="group">
-              Jetzt bewerben
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button variant="heroOutline" size="xl" className="group">
-              <Play className="w-5 h-5" />
-              Video ansehen
-            </Button>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap gap-8 md:gap-12"
-          >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="flex items-center gap-3"
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: 'spring', stiffness: 300 }}
+            <div className="rounded-2xl overflow-hidden shadow-2xl border border-border">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full aspect-video object-cover"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary-foreground/10 backdrop-blur-sm flex items-center justify-center">
-                  <stat.icon className="w-6 h-6 text-primary-foreground" />
-                </div>
-                <div>
-                  <div className="text-2xl font-display font-bold text-primary-foreground">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-primary-foreground/70">
-                    {stat.label}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+                <source src="/videos/hero-video.mp4" type="video/mp4" />
+              </video>
+            </div>
+            {/* Decorative glow behind video */}
+            <div className="absolute -inset-4 -z-10 rounded-3xl bg-primary/10 blur-2xl" />
           </motion.div>
         </div>
       </div>
-
-      {/* Decorative elements */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background via-background/60 to-transparent" />
     </section>
   );
 };
