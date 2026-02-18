@@ -1,6 +1,13 @@
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
 
+const accentColors: Record<string, string> = {
+  ausbildung: 'hsl(185, 100%, 45%)',
+  weiterbildung: 'hsl(80, 100%, 40%)',
+  hochschule: 'hsl(28, 100%, 55%)',
+  anerkennung: 'hsl(335, 85%, 45%)',
+};
+
 const testimonials = [
   {
     name: 'Sarah M.',
@@ -46,7 +53,7 @@ const TestimonialsSection = () => {
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
             Erfahrungsberichte
           </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-secondary mb-6">
             Was unsere <span className="text-gradient">Teilnehmenden sagen</span>
           </h2>
           <p className="text-lg text-muted-foreground">
@@ -65,8 +72,8 @@ const TestimonialsSection = () => {
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
               className="relative bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-shadow"
             >
-              <div className={`absolute top-6 right-6 w-12 h-12 rounded-full bg-${testimonial.color}/10 flex items-center justify-center`}>
-                <Quote className={`w-6 h-6 text-${testimonial.color}`} />
+              <div className="absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: `${accentColors[testimonial.color]}20` }}>
+                <Quote className="w-6 h-6" style={{ color: accentColors[testimonial.color] }} />
               </div>
 
               <div className="flex gap-1 mb-4">

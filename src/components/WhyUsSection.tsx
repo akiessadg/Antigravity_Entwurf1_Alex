@@ -59,7 +59,7 @@ const WhyUsSection = () => {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <span className="trust-badge mb-4">Unsere Stärken</span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-4">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-secondary mt-4 mb-4">
             Warum die <span className="text-gradient">Akademie der Gesundheit?</span>
           </h2>
           <p className="text-muted-foreground text-lg">
