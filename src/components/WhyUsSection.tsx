@@ -48,7 +48,7 @@ const itemVariants = {
 
 const WhyUsSection = () => {
   return (
-    <section className="py-20 lg:py-28 bg-muted/50">
+    <section className="py-20 lg:py-32 bg-background">
       <div className="container">
         {/* Header */}
         <motion.div
@@ -58,9 +58,13 @@ const WhyUsSection = () => {
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="trust-badge mb-4">Unsere Stärken</span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-secondary mt-4 mb-4">
-            Warum die <span className="text-gradient">Akademie der Gesundheit?</span>
+          <div className="flex items-center gap-3 justify-center mb-5">
+            <span className="h-px w-8 bg-primary/40" />
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Unsere Stärken</span>
+            <span className="h-px w-8 bg-primary/40" />
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            Warum die <span className="text-primary">Akademie der Gesundheit?</span>
           </h2>
           <p className="text-muted-foreground text-lg">
             Exzellente Bildung, starke Partnerschaften und echte Perspektiven – entdecke, was uns auszeichnet.
