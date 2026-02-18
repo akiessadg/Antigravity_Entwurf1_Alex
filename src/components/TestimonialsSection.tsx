@@ -50,11 +50,6 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.5 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <div className="flex items-center gap-3 justify-center mb-5">
-            <span className="h-px w-8 bg-muted-foreground/30" />
-            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Erfahrungsberichte</span>
-            <span className="h-px w-8 bg-muted-foreground/30" />
-          </div>
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
             Was unsere <span className="text-primary">Teilnehmenden sagen</span>
           </h2>
@@ -75,7 +70,7 @@ const TestimonialsSection = () => {
               className="relative bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-shadow"
             >
                <div className="absolute top-6 right-6 w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                <Quote className="w-6 h-6 text-primary fill-current" />
+                <Quote className="w-6 h-6 text-primary" />
               </div>
 
               <div className="flex gap-1 mb-4">
