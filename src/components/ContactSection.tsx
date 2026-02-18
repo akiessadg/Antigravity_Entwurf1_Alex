@@ -102,7 +102,7 @@ const ContactSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.08 }}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-shadow"
+              className="bg-primary/5 rounded-2xl p-6 border border-primary/10 shadow-none hover:shadow-card-hover transition-shadow"
             >
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                 <Building2 className="w-5 h-5 text-primary" />
@@ -209,7 +209,7 @@ const ContactSection = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-3"
           >
-            <div className="bg-card rounded-2xl p-8 shadow-card relative">
+            <div className="bg-primary/5 rounded-2xl p-8 border border-primary/10 relative">
               {/* Routing info micro-animation connected to form */}
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
