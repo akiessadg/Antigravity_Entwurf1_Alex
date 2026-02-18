@@ -50,11 +50,13 @@ const TestimonialsSection = () => {
           transition={{ duration: 0.5 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
-            Erfahrungsberichte
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-secondary mb-6">
-            Was unsere <span className="text-gradient">Teilnehmenden sagen</span>
+          <div className="flex items-center gap-3 justify-center mb-5">
+            <span className="h-px w-8 bg-primary/40" />
+            <span className="text-primary text-sm font-semibold uppercase tracking-wider">Erfahrungsberichte</span>
+            <span className="h-px w-8 bg-primary/40" />
+          </div>
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+            Was unsere <span className="text-primary">Teilnehmenden sagen</span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Echte Stimmen von Menschen, die ihre Karriere mit uns gestartet oder weiterentwickelt haben.
