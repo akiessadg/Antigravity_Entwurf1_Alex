@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Clock, ArrowRight, Building2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Clock, ArrowRight, Building2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 const emailRouting: Record<string, string> = {
   ausbildung: 'ausbildung@gesundheit-akademie.de',
@@ -17,24 +18,42 @@ const locations = [
     address: 'Schwanebecker Chaussee 4e, 13125 Berlin',
     phone: '030 334 70',
     email: 'berlin-buch@gesundheit-akademie.de',
+    mapsQuery: 'Akademie+der+Gesundheit+Schwanebecker+Chaussee+4e+13125+Berlin',
   },
   {
     name: 'Campus Bad Saarow',
     address: 'Pieskower Str. 33, 15526 Bad Saarow',
     phone: '033631 73 40',
     email: 'bad-saarow@gesundheit-akademie.de',
+    mapsQuery: 'Akademie+der+Gesundheit+Pieskower+Str+33+15526+Bad+Saarow',
   },
   {
     name: 'Campus Eberswalde',
     address: 'Schicklerstr. 20, 16225 Eberswalde',
     phone: '03334 23 180',
     email: 'eberswalde@gesundheit-akademie.de',
+    mapsQuery: 'Akademie+der+Gesundheit+Schicklerstr+20+16225+Eberswalde',
   },
   {
     name: 'Campus Bernau',
     address: 'Ladeburger Str. 17, 16321 Bernau',
     phone: '03338 70 45 0',
     email: 'bernau@gesundheit-akademie.de',
+    mapsQuery: 'Akademie+der+Gesundheit+Ladeburger+Str+17+16321+Bernau',
+  },
+  {
+    name: 'Campus Brieskow-Finkenheerd',
+    address: 'Müllroser Str. 51, 15295 Brieskow-Finkenheerd',
+    phone: '0335 500 20',
+    email: 'brieskow@gesundheit-akademie.de',
+    mapsQuery: 'Brieskow-Finkenheerd+Müllroser+Str+51+15295',
+  },
+  {
+    name: 'Campus Greifswald',
+    address: 'Ellernholzstr. 1-2, 17489 Greifswald',
+    phone: '03834 79 46 0',
+    email: 'greifswald@gesundheit-akademie.de',
+    mapsQuery: 'Greifswald+Ellernholzstr+1+17489',
   },
 ];
 
@@ -46,6 +65,7 @@ const ContactSection = () => {
     subject: '',
     message: '',
   });
+  const [mapLocation, setMapLocation] = useState<typeof locations[0] | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,7 +96,7 @@ const ContactSection = () => {
         </motion.div>
 
         {/* Location Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
           {locations.map((loc, index) => (
             <motion.div
               key={loc.name}
@@ -92,10 +112,13 @@ const ContactSection = () => {
               </div>
               <h3 className="font-display font-bold text-foreground mb-2">{loc.name}</h3>
               <div className="space-y-2 text-sm text-muted-foreground">
-                <div className="flex items-start gap-2">
+                <button
+                  onClick={() => setMapLocation(loc)}
+                  className="flex items-start gap-2 hover:text-primary transition-colors text-left w-full"
+                >
                   <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary/60" />
-                  <span>{loc.address}</span>
-                </div>
+                  <span className="underline decoration-primary/30 underline-offset-2">{loc.address}</span>
+                </button>
                 <a href={`tel:${loc.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-primary transition-colors">
                   <Phone className="w-4 h-4 flex-shrink-0 text-primary/60" />
                   <span>{loc.phone}</span>
@@ -108,6 +131,39 @@ const ContactSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Google Maps Dialog */}
+        <Dialog open={!!mapLocation} onOpenChange={(open) => !open && setMapLocation(null)}>
+          <DialogContent className="max-w-2xl p-0 overflow-hidden">
+            <DialogHeader className="p-6 pb-0">
+              <DialogTitle className="font-display text-xl">{mapLocation?.name}</DialogTitle>
+              <p className="text-sm text-muted-foreground">{mapLocation?.address}</p>
+            </DialogHeader>
+            <div className="w-full h-[400px]">
+              {mapLocation && (
+                <iframe
+                  title={`Karte ${mapLocation.name}`}
+                  src={`https://www.google.com/maps?q=${mapLocation.mapsQuery}&output=embed`}
+                  className="w-full h-full border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              )}
+            </div>
+            <div className="p-4 pt-0 flex justify-end">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${mapLocation?.mapsQuery}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+              >
+                In Google Maps öffnen
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         {/* Contact Form + Info */}
         <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
