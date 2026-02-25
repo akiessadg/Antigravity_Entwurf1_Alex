@@ -3,6 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Phone, Mail, ChevronDown, ChevronRight, GraduationCap, BookOpen, School, Globe, Users, ExternalLink, LogIn, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import adgLogo from '@/assets/adg-logo.png';
+import menuAusbildung from '@/assets/menu/ausbildung.png';
+import menuWeiterbildung from '@/assets/menu/weiterbildung.png';
+import menuHochschule from '@/assets/menu/hochschule.png';
+import menuAnerkennung from '@/assets/menu/anerkennung.png';
+import menuUeberUns from '@/assets/menu/ueber-uns.png';
 
 const megaMenuData = [
   {
@@ -10,6 +15,7 @@ const megaMenuData = [
     href: '#ausbildung',
     color: 'ausbildung' as const,
     icon: GraduationCap,
+    image: menuAusbildung,
     description: 'Berufliche Ausbildungen im Gesundheitswesen',
     children: [
       { label: 'Pflegefachfrau/-mann', href: '#' },
@@ -29,6 +35,7 @@ const megaMenuData = [
     href: '#weiterbildung',
     color: 'weiterbildung' as const,
     icon: BookOpen,
+    image: menuWeiterbildung,
     description: 'Fort- und Weiterbildungen für Fachkräfte',
     groups: [
       {
@@ -92,6 +99,7 @@ const megaMenuData = [
     href: '#hochschule',
     color: 'hochschule' as const,
     icon: School,
+    image: menuHochschule,
     description: 'Akademische Ausbildung & duales Studium',
     children: [
       { label: 'Dualer Studiengang Hebamme (B.Sc.)', href: '#' },
@@ -103,6 +111,7 @@ const megaMenuData = [
     href: '#anerkennung',
     color: 'anerkennung' as const,
     icon: Globe,
+    image: menuAnerkennung,
     description: 'Qualifizierung internationaler Fachkräfte',
     children: [
       { label: 'Pflege', href: '#' },
@@ -272,9 +281,8 @@ const Header = () => {
                         <div className="grid lg:grid-cols-5 gap-8">
                           {/* Info column */}
                           <div className="hidden lg:block lg:col-span-1">
-                            <div className="w-full aspect-[4/3] rounded-2xl bg-accent/50 border border-border flex flex-col items-center justify-center gap-3">
-                              <Users className="w-10 h-10 text-primary" />
-                              <span className="text-sm font-semibold text-primary">Über uns</span>
+                            <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border">
+                              <img src={menuUeberUns} alt="Über uns" className="w-full h-full object-cover" />
                             </div>
                             <p className="text-sm text-muted-foreground mt-4">{link.description}</p>
                           </div>
@@ -335,11 +343,17 @@ const Header = () => {
                   .filter((m) => m.label === activeMega)
                   .map((item) => (
                     <div key={item.label} className="grid lg:grid-cols-5 gap-8">
-                      {/* Category image placeholder */}
+                      {/* Category image */}
                       <div className="hidden lg:block lg:col-span-1">
-                        <div className={`w-full aspect-[4/3] rounded-2xl bg-${item.color}/10 border border-${item.color}/20 flex flex-col items-center justify-center gap-3`}>
-                          <item.icon className={`w-10 h-10 text-${item.color}`} />
-                          <span className={`text-sm font-semibold text-${item.color}`}>{item.label}</span>
+                        <div className={`w-full aspect-[4/3] rounded-2xl overflow-hidden border border-${item.color}/20`}>
+                          {'image' in item && item.image ? (
+                            <img src={item.image} alt={item.label} className="w-full h-full object-cover" />
+                          ) : (
+                            <div className={`w-full h-full bg-${item.color}/10 flex flex-col items-center justify-center gap-3`}>
+                              <item.icon className={`w-10 h-10 text-${item.color}`} />
+                              <span className={`text-sm font-semibold text-${item.color}`}>{item.label}</span>
+                            </div>
+                          )}
                         </div>
                         <p className="text-sm text-muted-foreground mt-4 mb-4">{item.description}</p>
                         <a
