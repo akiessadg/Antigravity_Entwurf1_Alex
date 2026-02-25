@@ -3,10 +3,10 @@ import adgLogo from '@/assets/adg-logo.png';
 
 const footerLinks = {
   bildung: [
-    { label: 'Ausbildung', href: '#ausbildung', color: 'bg-ausbildung' },
-    { label: 'Weiterbildung', href: '#weiterbildung', color: 'bg-weiterbildung' },
-    { label: 'Hochschule', href: '#hochschule', color: 'bg-hochschule' },
-    { label: 'Anerkennung', href: '#anerkennung', color: 'bg-anerkennung' },
+    { label: 'Ausbildung', href: '#ausbildung' },
+    { label: 'Weiterbildung', href: '#weiterbildung' },
+    { label: 'Hochschule', href: '#hochschule' },
+    { label: 'Anerkennung', href: '#anerkennung' },
   ],
   service: [
     { label: 'Beratung', href: '#beratung' },
@@ -74,9 +74,8 @@ const Footer = () => {
                 <li key={index}>
                   <a
                     href={link.href}
-                    className="flex items-center gap-2.5 text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                    className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                   >
-                    <span className={`w-2 h-2 rounded-full ${link.color} shrink-0`} />
                     {link.label}
                   </a>
                 </li>

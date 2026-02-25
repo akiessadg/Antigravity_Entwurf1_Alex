@@ -3,9 +3,9 @@ import { ArrowRight, Play, Award, Users, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const stats = [
-  { icon: Users, value: '20.000+', label: 'Absolventen', colorClass: 'bg-ausbildung/10 text-ausbildung' },
-  { icon: Building2, value: '5', label: 'Standorte', colorClass: 'bg-weiterbildung/10 text-weiterbildung' },
-  { icon: Award, value: '30+', label: 'Jahre Erfahrung', colorClass: 'bg-hochschule/10 text-hochschule' },
+  { icon: Users, value: '20.000+', label: 'Absolventen' },
+  { icon: Building2, value: '5', label: 'Standorte' },
+  { icon: Award, value: '30+', label: 'Jahre Erfahrung' },
 ];
 
 const Hero = () => {
@@ -81,8 +81,8 @@ const Hero = () => {
                   whileHover={{ scale: 1.05 }}
                   transition={{ type: 'spring', stiffness: 300 }}
                 >
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${stat.colorClass}`}>
-                    <stat.icon className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <stat.icon className="w-6 h-6 text-primary" />
                   </div>
                   <div>
                     <div className="text-2xl font-display font-bold text-foreground">
