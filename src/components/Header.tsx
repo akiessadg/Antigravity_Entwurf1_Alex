@@ -244,8 +244,8 @@ const Header = () => {
                   href={item.href}
                   className={`flex items-center gap-1.5 px-4 py-2.5 rounded-lg font-medium text-foreground transition-colors ${
                     activeMega === item.label
-                      ? `bg-${item.color}/10 text-${item.color}`
-                      : `hover:bg-${item.color}/10 hover:text-${item.color}`
+                      ? 'bg-accent'
+                      : 'hover:bg-accent'
                   }`}
                 >
                   <span className={`w-2 h-2 rounded-full bg-${item.color}`} />
