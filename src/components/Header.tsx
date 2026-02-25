@@ -187,6 +187,10 @@ const Header = () => {
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>AZAV zugelassen</span>
             </span>
+            <span className="flex items-center gap-1.5 text-primary-foreground/80">
+              <Users className="w-3.5 h-3.5" />
+              <span>200+ Kooperationspartner</span>
+            </span>
           </div>
           <div className="flex items-center gap-4">
             <a href="#mitgliederbereich" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -317,6 +321,24 @@ const Header = () => {
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
+
+        {/* Gradient brand bar */}
+        <div
+          className="w-full h-1"
+          style={{
+            background: `linear-gradient(
+              to right,
+              hsl(185, 100%, 45%) 0%,
+              hsl(185, 100%, 45%) 25%,
+              hsl(80, 100%, 40%) 25%,
+              hsl(80, 100%, 40%) 50%,
+              hsl(28, 100%, 55%) 50%,
+              hsl(28, 100%, 55%) 75%,
+              hsl(335, 85%, 45%) 75%,
+              hsl(335, 85%, 45%) 100%
+            )`,
+          }}
+        />
 
         {/* Mega Menu Dropdown */}
         <AnimatePresence>
