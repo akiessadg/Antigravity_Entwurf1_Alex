@@ -35,7 +35,7 @@ const ScrollLine = () => {
   if (!isVisible) return null;
 
   return (
-    <div ref={containerRef} className="fixed left-4 md:left-8 top-0 bottom-0 z-50 pointer-events-none hidden md:block">
+    <div ref={containerRef} className="fixed left-4 md:left-8 top-0 bottom-0 z-30 pointer-events-none hidden md:block">
       {/* Background line */}
       <div className="absolute left-1/2 -translate-x-1/2 top-20 bottom-20 w-px bg-primary/10 rounded-full" />
       

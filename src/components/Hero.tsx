@@ -9,10 +9,10 @@ const stats = [
 ];
 
 const certifications = [
-  { label: 'DKG-zertifiziert', icon: ShieldCheck, top: '-8%', left: '5%', rotate: -6 },
-  { label: 'Staatlich anerkannt', icon: BadgeCheck, top: '12%', right: '-4%', rotate: 4 },
-  { label: 'AZAV zugelassen', icon: FileCheck, bottom: '18%', left: '-6%', rotate: 3 },
-  { label: 'ICW anerkannt', icon: Stamp, bottom: '-5%', right: '8%', rotate: -4 },
+  { label: 'DKG-zertifiziert', icon: ShieldCheck, top: '-12%', left: '2%', rotate: -8 },
+  { label: 'Staatlich anerkannt', icon: BadgeCheck, top: '8%', right: '-8%', rotate: 5 },
+  { label: 'AZAV zugelassen', icon: FileCheck, bottom: '22%', left: '-10%', rotate: -4 },
+  { label: 'ICW anerkannt', icon: Stamp, bottom: '-10%', right: '5%', rotate: 7 },
 ];
 
 const Hero = () => {
