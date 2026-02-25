@@ -19,10 +19,11 @@ const ScrollLine = () => {
       
       {/* Animated progress line */}
       <motion.div
-        className="absolute left-1/2 -translate-x-1/2 top-20 w-1 bg-gradient-to-b from-primary via-primary to-primary-light rounded-full origin-top"
+        className="absolute left-1/2 -translate-x-1/2 top-20 w-1 rounded-full origin-top"
         style={{
           scaleY: scrollYProgress,
           height: 'calc(100vh - 10rem)',
+          background: 'linear-gradient(180deg, hsl(185 100% 45%), hsl(80 100% 40%), hsl(28 100% 55%), hsl(335 85% 45%))',
         }}
       />
       
