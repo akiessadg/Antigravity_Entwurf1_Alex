@@ -3,6 +3,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Phone, Mail, ChevronDown, ChevronRight, GraduationCap, BookOpen, School, Globe, Users, ExternalLink, LogIn, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import adgLogo from '@/assets/adg-logo.png';
+import dropdownAusbildung from '@/assets/dropdown/ausbildung.webp';
+import dropdownWeiterbildung from '@/assets/dropdown/weiterbildung.webp';
+import dropdownHochschule from '@/assets/dropdown/hochschule.webp';
+import dropdownAnerkennung from '@/assets/dropdown/anerkennung.webp';
+import dropdownUeberUns from '@/assets/dropdown/ueber-uns.webp';
+
+const dropdownImages: Record<string, string> = {
+  Ausbildung: dropdownAusbildung,
+  Weiterbildung: dropdownWeiterbildung,
+  Hochschule: dropdownHochschule,
+  'Internationale Anerkennung': dropdownAnerkennung,
+  'Über uns': dropdownUeberUns,
+};
 
 const megaMenuData = [
   {
@@ -270,11 +283,9 @@ const Header = () => {
                     >
                       <div className="container py-8">
                         <div className="grid lg:grid-cols-5 gap-8">
-                          {/* Info column */}
                           <div className="hidden lg:block lg:col-span-1">
-                            <div className="w-full aspect-[4/3] rounded-2xl bg-accent/50 border border-border flex flex-col items-center justify-center gap-3">
-                              <Users className="w-10 h-10 text-primary" />
-                              <span className="text-sm font-semibold text-primary">Über uns</span>
+                            <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden border border-border">
+                              <img src={dropdownImages[link.label]} alt={link.label} className="w-full h-full object-cover" />
                             </div>
                             <p className="text-sm text-muted-foreground mt-4">{link.description}</p>
                           </div>
@@ -335,11 +346,9 @@ const Header = () => {
                   .filter((m) => m.label === activeMega)
                   .map((item) => (
                     <div key={item.label} className="grid lg:grid-cols-5 gap-8">
-                      {/* Category image placeholder */}
-                      <div className="hidden lg:block lg:col-span-1">
-                        <div className={`w-full aspect-[4/3] rounded-2xl bg-${item.color}/10 border border-${item.color}/20 flex flex-col items-center justify-center gap-3`}>
-                          <item.icon className={`w-10 h-10 text-${item.color}`} />
-                          <span className={`text-sm font-semibold text-${item.color}`}>{item.label}</span>
+                        <div className="hidden lg:block lg:col-span-1">
+                        <div className={`w-full aspect-[4/3] rounded-2xl overflow-hidden border border-${item.color}/20`}>
+                          <img src={dropdownImages[item.label]} alt={item.label} className="w-full h-full object-cover" />
                         </div>
                         <p className="text-sm text-muted-foreground mt-4 mb-4">{item.description}</p>
                         <a
