@@ -9,7 +9,6 @@ import FAQSection from '@/components/FAQSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import ScrollLine from '@/components/ScrollLine';
-import GradientDivider from '@/components/GradientDivider';
 
 const Index = () => {
   return (
@@ -22,30 +21,24 @@ const Index = () => {
       
       {/* Hero section */}
       <Hero />
-      <GradientDivider />
       
       {/* Bildungsbereiche - main navigation cards */}
       <BildungsbereicheSection />
-      <GradientDivider />
       
       {/* Warum Wir - USPs */}
       <WhyUsSection />
 
       {/* Kooperationspartner Slider */}
       <PartnerSlider />
-      <GradientDivider />
       
       {/* Testimonials */}
       <TestimonialsSection />
-      <GradientDivider />
       
       {/* Social media feed */}
       <SocialFeedSection />
-      <GradientDivider />
       
       {/* FAQ section */}
       <FAQSection />
-      <GradientDivider />
       
       {/* Contact section */}
       <ContactSection />
