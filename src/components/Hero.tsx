@@ -9,10 +9,10 @@ const stats = [
 ];
 
 const certifications = [
-  { label: 'DKG-zertifiziert', icon: ShieldCheck, top: '-12%', left: '2%', rotate: -8 },
-  { label: 'Staatlich anerkannt', icon: BadgeCheck, top: '8%', right: '-8%', rotate: 5 },
-  { label: 'AZAV zugelassen', icon: FileCheck, bottom: '22%', left: '-10%', rotate: -4 },
-  { label: 'ICW anerkannt', icon: Stamp, bottom: '-10%', right: '5%', rotate: 7 },
+  { label: 'DKG-zertifiziert', icon: ShieldCheck },
+  { label: 'Staatlich anerkannt', icon: BadgeCheck },
+  { label: 'AZAV zugelassen', icon: FileCheck },
+  { label: 'ICW anerkannt', icon: Stamp },
 ];
 
 const Hero = () => {
@@ -99,6 +99,30 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
           >
+            {/* Certification badges row above video */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="flex flex-wrap gap-2 mb-4"
+            >
+              {certifications.map((cert, index) => (
+                <motion.div
+                  key={cert.label}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, delay: 0.6 + index * 0.08 }}
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl bg-background/95 backdrop-blur-md border border-border shadow-md cursor-default"
+                >
+                  <div className="w-6 h-6 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <cert.icon className="w-3.5 h-3.5 text-primary" />
+                  </div>
+                  <span className="text-xs font-semibold text-foreground whitespace-nowrap">{cert.label}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+
             <div className="rounded-2xl overflow-hidden shadow-2xl border border-border">
               <video
                 autoPlay
@@ -110,35 +134,6 @@ const Hero = () => {
                 <source src="/videos/hero-video.mp4" type="video/mp4" />
               </video>
             </div>
-
-            {/* Floating certification badges around the video */}
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={cert.label}
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.6 + index * 0.1, type: 'spring', stiffness: 200 }}
-                className="absolute z-20"
-                style={{
-                  top: cert.top,
-                  left: (cert as any).left,
-                  right: (cert as any).right,
-                  bottom: (cert as any).bottom,
-                }}
-              >
-                <motion.div
-                  whileHover={{ scale: 1.08, y: -2 }}
-                  animate={{ rotate: cert.rotate }}
-                  transition={{ type: 'spring', stiffness: 300 }}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl bg-background/95 backdrop-blur-md border border-border shadow-lg cursor-default"
-                >
-                  <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                    <cert.icon className="w-4 h-4 text-primary" />
-                  </div>
-                  <span className="text-xs font-semibold text-foreground whitespace-nowrap">{cert.label}</span>
-                </motion.div>
-              </motion.div>
-            ))}
 
             {/* Decorative glow behind video */}
             <div className="absolute -inset-4 -z-10 rounded-3xl bg-primary/10 blur-2xl" />
