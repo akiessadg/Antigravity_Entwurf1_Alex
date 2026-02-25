@@ -18,7 +18,7 @@ const ScrollLine = () => {
       if (footer) {
         const footerTop = footer.getBoundingClientRect().top + window.scrollY;
         const viewportTop = 80; // top-20 offset
-        const totalHeight = footerTop - viewportTop;
+        const totalHeight = footerTop - viewportTop - 40; // 40px gap above footer
         const ratio = totalHeight / document.documentElement.scrollHeight;
         setLineHeight(`${ratio * 100}vh`);
       }
@@ -37,11 +37,11 @@ const ScrollLine = () => {
   return (
     <div ref={containerRef} className="fixed left-4 md:left-8 top-0 bottom-0 z-50 pointer-events-none hidden md:block">
       {/* Background line */}
-      <div className="absolute left-1/2 -translate-x-1/2 top-20 bottom-20 w-0.5 bg-primary/10 rounded-full" />
+      <div className="absolute left-1/2 -translate-x-1/2 top-20 bottom-20 w-px bg-primary/10 rounded-full" />
       
       {/* Animated progress line with 4-color gradient */}
       <motion.div
-        className="absolute left-1/2 -translate-x-1/2 top-20 w-1 rounded-full origin-top"
+        className="absolute left-1/2 -translate-x-1/2 top-20 w-0.5 rounded-full origin-top"
         style={{
           scaleY: adjustedProgress,
           height: lineHeight,
