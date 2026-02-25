@@ -37,7 +37,7 @@ const bildungsbereiche = [
     id: 'anerkennung',
     icon: Globe,
     title: 'Anerkennung',
-    description: 'Lass deinen internationalen Berufsabschluss in Deutschland anerkennen.',
+    description: 'Lass deinen internationalen Berufsabschluss in Deutschland anerkennen und starte durch.',
     highlights: ['Qualifizierungskurse', 'Sprachförderung', 'Individuelle Beratung'],
     cta: 'Mehr erfahren',
     color: 'anerkennung',
