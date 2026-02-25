@@ -126,7 +126,7 @@ const Footer = () => {
       <div className="border-t border-primary-foreground/10">
         <div className="container py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm text-primary-foreground/60">
-            © 2024 Akademie der Gesundheit e.V. Alle Rechte vorbehalten.
+            © 2026 Akademie der Gesundheit e.V. Alle Rechte vorbehalten.
           </div>
           <div className="flex items-center gap-6">
             {/* Social Links */}
