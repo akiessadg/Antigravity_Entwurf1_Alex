@@ -9,18 +9,11 @@ const stats = [
 ];
 
 const certifications = [
-  { label: 'DKG-zertifiziert', icon: ShieldCheck, position: 'top-left' },
-  { label: 'Staatlich anerkannt', icon: BadgeCheck, position: 'top-right' },
-  { label: 'AZAV zugelassen', icon: FileCheck, position: 'bottom-left' },
-  { label: 'ICW anerkannt', icon: Stamp, position: 'bottom-right' },
+  { label: 'DKG-zertifiziert', icon: ShieldCheck, top: '-8%', left: '5%', rotate: -6 },
+  { label: 'Staatlich anerkannt', icon: BadgeCheck, top: '12%', right: '-4%', rotate: 4 },
+  { label: 'AZAV zugelassen', icon: FileCheck, bottom: '18%', left: '-6%', rotate: 3 },
+  { label: 'ICW anerkannt', icon: Stamp, bottom: '-5%', right: '8%', rotate: -4 },
 ];
-
-const positionClasses: Record<string, string> = {
-  'top-left': '-top-3 -left-3 lg:-top-4 lg:-left-4',
-  'top-right': '-top-3 -right-3 lg:-top-4 lg:-right-4',
-  'bottom-left': '-bottom-3 -left-3 lg:-bottom-4 lg:-left-4',
-  'bottom-right': '-bottom-3 -right-3 lg:-bottom-4 lg:-right-4',
-};
 
 const Hero = () => {
   return (
@@ -38,8 +31,7 @@ const Hero = () => {
               className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6"
             >
               Deine Karriere im
-              <span className="block">Gesundheitswesen beginnt</span>
-              <span className="block text-primary">hier.</span>
+              <span className="block">Gesundheitswesen beginnt <span className="text-primary">hier.</span></span>
             </motion.h1>
 
             {/* Subheadline */}
@@ -126,10 +118,17 @@ const Hero = () => {
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.6 + index * 0.1, type: 'spring', stiffness: 200 }}
-                className={`absolute ${positionClasses[cert.position]} z-20`}
+                className="absolute z-20"
+                style={{
+                  top: cert.top,
+                  left: (cert as any).left,
+                  right: (cert as any).right,
+                  bottom: (cert as any).bottom,
+                }}
               >
                 <motion.div
                   whileHover={{ scale: 1.08, y: -2 }}
+                  animate={{ rotate: cert.rotate }}
                   transition={{ type: 'spring', stiffness: 300 }}
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-background/95 backdrop-blur-md border border-border shadow-lg cursor-default"
                 >
