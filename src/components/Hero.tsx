@@ -3,8 +3,8 @@ import { ArrowRight, Play, Award, Users, Building2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const stats = [
-  { icon: Users, value: '20.000+', label: 'Absolventen' },
-  { icon: Building2, value: '5', label: 'Standorte' },
+  { icon: Users, value: '4.000+', label: 'Bildungsteilnehmende' },
+  { icon: Building2, value: '8', label: 'Standorte' },
   { icon: Award, value: '30+', label: 'Jahre Erfahrung' },
 ];
 

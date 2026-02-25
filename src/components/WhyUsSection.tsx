@@ -24,7 +24,7 @@ const reasons = [
   },
   {
     icon: MapPin,
-    title: '5 Standorte in der Region',
+    title: '8 Standorte in der Region',
     description: 'Campus-Standorte in Berlin und Brandenburg – praxisnah, gut erreichbar und regional verwurzelt.',
   },
   {
