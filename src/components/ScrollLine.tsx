@@ -41,7 +41,7 @@ const ScrollLine = () => {
       
       {/* Animated progress line with 4-color gradient */}
       <motion.div
-        className="absolute left-1/2 -translate-x-1/2 top-20 w-0.5 rounded-full origin-top"
+        className="absolute left-1/2 -translate-x-1/2 top-20 w-[3px] rounded-full origin-top"
         style={{
           scaleY: adjustedProgress,
           height: lineHeight,
