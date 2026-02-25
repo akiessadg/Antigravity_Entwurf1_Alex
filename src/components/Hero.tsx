@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, Award, Users, Building2 } from 'lucide-react';
+import { ArrowRight, Play, Award, Users, Building2, ShieldCheck, BadgeCheck, FileCheck, Stamp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const stats = [
@@ -7,6 +7,20 @@ const stats = [
   { icon: Building2, value: '5', label: 'Standorte' },
   { icon: Award, value: '80+', label: 'Bildungsangebote' },
 ];
+
+const certifications = [
+  { label: 'DKG-zertifiziert', icon: ShieldCheck, position: 'top-left' },
+  { label: 'Staatlich anerkannt', icon: BadgeCheck, position: 'top-right' },
+  { label: 'AZAV zugelassen', icon: FileCheck, position: 'bottom-left' },
+  { label: 'ICW anerkannt', icon: Stamp, position: 'bottom-right' },
+];
+
+const positionClasses: Record<string, string> = {
+  'top-left': '-top-3 -left-3 lg:-top-4 lg:-left-4',
+  'top-right': '-top-3 -right-3 lg:-top-4 lg:-right-4',
+  'bottom-left': '-bottom-3 -left-3 lg:-bottom-4 lg:-left-4',
+  'bottom-right': '-bottom-3 -right-3 lg:-bottom-4 lg:-right-4',
+};
 
 const Hero = () => {
   return (
@@ -16,21 +30,6 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text */}
           <div>
-            {/* Trust Badges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="flex flex-wrap gap-2 mb-6"
-            >
-              {['DKG-zertifiziert', 'Staatlich anerkannt', 'AZAV zugelassen', 'ICW anerkannt'].map((badge) => (
-                <span key={badge} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
-                  <Award className="w-3.5 h-3.5" />
-                  {badge}
-                </span>
-              ))}
-            </motion.div>
-
             {/* Main Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -101,7 +100,7 @@ const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right Column - Video */}
+          {/* Right Column - Video with floating certification badges */}
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -119,6 +118,29 @@ const Hero = () => {
                 <source src="/videos/hero-video.mp4" type="video/mp4" />
               </video>
             </div>
+
+            {/* Floating certification badges around the video */}
+            {certifications.map((cert, index) => (
+              <motion.div
+                key={cert.label}
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.6 + index * 0.1, type: 'spring', stiffness: 200 }}
+                className={`absolute ${positionClasses[cert.position]} z-20`}
+              >
+                <motion.div
+                  whileHover={{ scale: 1.08, y: -2 }}
+                  transition={{ type: 'spring', stiffness: 300 }}
+                  className="flex items-center gap-2 px-3 py-2 rounded-xl bg-background/95 backdrop-blur-md border border-border shadow-lg cursor-default"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                    <cert.icon className="w-4 h-4 text-primary" />
+                  </div>
+                  <span className="text-xs font-semibold text-foreground whitespace-nowrap">{cert.label}</span>
+                </motion.div>
+              </motion.div>
+            ))}
+
             {/* Decorative glow behind video */}
             <div className="absolute -inset-4 -z-10 rounded-3xl bg-primary/10 blur-2xl" />
           </motion.div>
