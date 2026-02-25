@@ -16,15 +16,19 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text */}
           <div>
-            {/* Trust Badge */}
+            {/* Trust Badges */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-6"
+              className="flex flex-wrap gap-2 mb-6"
             >
-              <Award className="w-4 h-4" />
-              <span>DKG-zertifiziert & staatlich anerkannt</span>
+              {['DKG-zertifiziert', 'Staatlich anerkannt', 'AZAV zugelassen', 'ICW anerkannt'].map((badge) => (
+                <span key={badge} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
+                  <Award className="w-3.5 h-3.5" />
+                  {badge}
+                </span>
+              ))}
             </motion.div>
 
             {/* Main Headline */}
@@ -35,8 +39,8 @@ const Hero = () => {
               className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight mb-6"
             >
               Deine Karriere im
-              <span className="block">Gesundheitswesen</span>
-              <span className="block text-primary">beginnt hier.</span>
+              <span className="block">Gesundheitswesen beginnt</span>
+              <span className="block text-primary">hier.</span>
             </motion.h1>
 
             {/* Subheadline */}
