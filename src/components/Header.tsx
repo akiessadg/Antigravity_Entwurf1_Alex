@@ -181,11 +181,11 @@ const Header = () => {
             </a>
             <span className="flex items-center gap-1.5 text-primary-foreground/80">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>ICW anerkannt</span>
+              <span>80+ Bildungsangebote</span>
             </span>
             <span className="flex items-center gap-1.5 text-primary-foreground/80">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>AZAV zugelassen</span>
+              <span>200+ Kooperationspartner</span>
             </span>
           </div>
           <div className="flex items-center gap-4">
