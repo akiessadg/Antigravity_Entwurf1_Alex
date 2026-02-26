@@ -20,9 +20,9 @@ const Hero = () => {
     <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-[hsl(var(--primary))]/10 via-background to-background">
       {/* Content */}
       <div className="container relative z-10 py-20 lg:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:pt-8">
           {/* Left Column - Text */}
-          <div>
+          <div className="lg:pt-16">
             {/* Main Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
