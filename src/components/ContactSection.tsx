@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Clock, ArrowRight, Building2, ExternalLink } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Clock, ArrowRight, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
@@ -15,6 +15,7 @@ const emailRouting: Record<string, string> = {
 const locations = [
   {
     name: 'Campus Berlin-Buch',
+    abbr: 'BB',
     address: 'Schwanebecker Chaussee 4e, 13125 Berlin',
     phone: '030 334 70',
     email: 'berlin-buch@gesundheit-akademie.de',
@@ -22,6 +23,7 @@ const locations = [
   },
   {
     name: 'Campus Bad Saarow',
+    abbr: 'BS',
     address: 'Pieskower Str. 33, 15526 Bad Saarow',
     phone: '033631 73 40',
     email: 'bad-saarow@gesundheit-akademie.de',
@@ -29,6 +31,7 @@ const locations = [
   },
   {
     name: 'Campus Eberswalde',
+    abbr: 'EW',
     address: 'Schicklerstr. 20, 16225 Eberswalde',
     phone: '03334 23 180',
     email: 'eberswalde@gesundheit-akademie.de',
@@ -36,6 +39,7 @@ const locations = [
   },
   {
     name: 'Campus Bernau',
+    abbr: 'BN',
     address: 'Ladeburger Str. 17, 16321 Bernau',
     phone: '03338 70 45 0',
     email: 'bernau@gesundheit-akademie.de',
@@ -43,6 +47,7 @@ const locations = [
   },
   {
     name: 'Campus Brieskow-Finkenheerd',
+    abbr: 'BF',
     address: 'Müllroser Str. 51, 15295 Brieskow-Finkenheerd',
     phone: '0335 500 20',
     email: 'brieskow@gesundheit-akademie.de',
@@ -50,6 +55,7 @@ const locations = [
   },
   {
     name: 'Campus Greifswald',
+    abbr: 'GW',
     address: 'Ellernholzstr. 1-2, 17489 Greifswald',
     phone: '03834 79 46 0',
     email: 'greifswald@gesundheit-akademie.de',
@@ -105,23 +111,23 @@ const ContactSection = () => {
               className="bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-shadow"
             >
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                <Building2 className="w-5 h-5 text-primary" />
+                <span className="font-display font-bold text-sm text-primary">{loc.abbr}</span>
               </div>
               <h3 className="font-display font-bold text-foreground mb-2">{loc.name}</h3>
               <div className="space-y-2 text-sm text-muted-foreground">
                 <button
                   onClick={() => setMapLocation(loc)}
-                  className="flex items-start gap-2 hover:text-primary transition-colors text-left w-full"
+                  className="flex items-start gap-2 hover:text-ausbildung transition-colors text-left w-full"
                 >
-                  <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary/60" />
-                  <span className="underline decoration-primary/30 underline-offset-2">{loc.address}</span>
+                  <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-ausbildung" />
+                  <span className="underline decoration-ausbildung/30 underline-offset-2">{loc.address}</span>
                 </button>
-                <a href={`tel:${loc.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-primary transition-colors">
-                  <Phone className="w-4 h-4 flex-shrink-0 text-primary/60" />
+                <a href={`tel:${loc.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-weiterbildung transition-colors">
+                  <Phone className="w-4 h-4 flex-shrink-0 text-weiterbildung" />
                   <span>{loc.phone}</span>
                 </a>
-                <a href={`mailto:${loc.email}`} className="flex items-center gap-2 hover:text-primary transition-colors">
-                  <Mail className="w-4 h-4 flex-shrink-0 text-primary/60" />
+                <a href={`mailto:${loc.email}`} className="flex items-center gap-2 hover:text-hochschule transition-colors">
+                  <Mail className="w-4 h-4 flex-shrink-0 text-hochschule" />
                   <span className="truncate">{loc.email}</span>
                 </a>
               </div>
