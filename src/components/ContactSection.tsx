@@ -15,6 +15,7 @@ const emailRouting: Record<string, string> = {
 const locations = [
   {
     name: 'Campus Berlin-Buch',
+    abbr: 'BB',
     address: 'Schwanebecker Chaussee 4e, 13125 Berlin',
     phone: '030 334 70',
     email: 'berlin-buch@gesundheit-akademie.de',
@@ -22,6 +23,7 @@ const locations = [
   },
   {
     name: 'Campus Bad Saarow',
+    abbr: 'BS',
     address: 'Pieskower Str. 33, 15526 Bad Saarow',
     phone: '033631 73 40',
     email: 'bad-saarow@gesundheit-akademie.de',
@@ -29,6 +31,7 @@ const locations = [
   },
   {
     name: 'Campus Eberswalde',
+    abbr: 'EW',
     address: 'Schicklerstr. 20, 16225 Eberswalde',
     phone: '03334 23 180',
     email: 'eberswalde@gesundheit-akademie.de',
@@ -36,6 +39,7 @@ const locations = [
   },
   {
     name: 'Campus Bernau',
+    abbr: 'BN',
     address: 'Ladeburger Str. 17, 16321 Bernau',
     phone: '03338 70 45 0',
     email: 'bernau@gesundheit-akademie.de',
@@ -43,6 +47,7 @@ const locations = [
   },
   {
     name: 'Campus Brieskow-Finkenheerd',
+    abbr: 'BF',
     address: 'Müllroser Str. 51, 15295 Brieskow-Finkenheerd',
     phone: '0335 500 20',
     email: 'brieskow@gesundheit-akademie.de',
@@ -50,6 +55,7 @@ const locations = [
   },
   {
     name: 'Campus Greifswald',
+    abbr: 'GW',
     address: 'Ellernholzstr. 1-2, 17489 Greifswald',
     phone: '03834 79 46 0',
     email: 'greifswald@gesundheit-akademie.de',
@@ -105,7 +111,7 @@ const ContactSection = () => {
               className="bg-card rounded-2xl p-6 shadow-card hover:shadow-card-hover transition-shadow"
             >
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                <Building2 className="w-5 h-5 text-primary" />
+                <span className="font-display font-bold text-sm text-primary">{loc.abbr}</span>
               </div>
               <h3 className="font-display font-bold text-foreground mb-2">{loc.name}</h3>
               <div className="space-y-2 text-sm text-muted-foreground">

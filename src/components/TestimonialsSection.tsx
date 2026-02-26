@@ -70,10 +70,10 @@ const TestimonialsSection = () => {
               className="relative bg-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-shadow"
             >
                <div
-                 className="absolute top-6 right-6 w-8 h-8 rounded-full flex items-center justify-center"
-                 style={{ backgroundColor: accentColors[testimonial.color] }}
+                 className="absolute top-6 right-6 w-10 h-10 rounded-xl flex items-center justify-center"
+                 style={{ backgroundColor: `${accentColors[testimonial.color]}15` }}
                >
-                <Quote className="w-3.5 h-3.5 text-white" />
+                <Quote className="w-5 h-5" style={{ color: accentColors[testimonial.color] }} />
               </div>
 
               <div className="flex gap-1 mb-4">
