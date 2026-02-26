@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 
 const faqCategories = [
-  { id: 'allgemein', label: 'Allgemein', color: 'primary' },
-  { id: 'ausbildung', label: 'Ausbildung', color: 'ausbildung' },
-  { id: 'weiterbildung', label: 'Fort- und Weiterbildung', color: 'weiterbildung' },
-  { id: 'studium', label: 'Studium', color: 'hochschule' },
-  { id: 'anerkennung', label: 'Internationale Berufsanerkennung', color: 'anerkennung' },
+  { id: 'allgemein', label: 'Allgemein', color: 'primary', bg: 'bg-primary', text: 'text-primary-foreground' },
+  { id: 'ausbildung', label: 'Ausbildung', color: 'ausbildung', bg: 'bg-ausbildung', text: 'text-white' },
+  { id: 'weiterbildung', label: 'Fort- und Weiterbildung', color: 'weiterbildung', bg: 'bg-weiterbildung', text: 'text-white' },
+  { id: 'studium', label: 'Studium', color: 'hochschule', bg: 'bg-hochschule', text: 'text-white' },
+  { id: 'anerkennung', label: 'Internationale Berufsanerkennung', color: 'anerkennung', bg: 'bg-anerkennung', text: 'text-white' },
 ];
 
 const faqData: Record<string, { question: string; answer: string }[]> = {
@@ -96,7 +96,7 @@ const FAQSection = () => {
                   onClick={() => handleTabChange(cat.id)}
                   className={`flex items-center justify-center gap-2 px-5 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap ${
                     activeTab === cat.id
-                      ? 'bg-primary text-primary-foreground shadow-md'
+                      ? `${cat.bg} ${cat.text} shadow-md`
                       : 'bg-card text-muted-foreground hover:bg-accent hover:text-foreground'
                   }`}
                   whileHover={{ scale: 1.03 }}

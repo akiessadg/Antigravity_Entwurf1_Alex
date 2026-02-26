@@ -45,14 +45,7 @@ const ScrollLine = () => {
         style={{
           scaleY: adjustedProgress,
           height: lineHeight,
-          background: `linear-gradient(
-            to bottom,
-            hsl(200, 85%, 25%) 0%,
-            hsl(185, 100%, 45%) 30%,
-            hsl(80, 100%, 40%) 55%,
-            hsl(28, 100%, 55%) 75%,
-            hsl(335, 85%, 45%) 100%
-          )`,
+          background: `hsl(200, 85%, 25%)`,
         }}
       />
       
