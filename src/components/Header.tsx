@@ -280,7 +280,7 @@ const Header = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -4 }}
                       transition={{ duration: 0.15 }}
-                      className="fixed left-0 right-0 mt-1 bg-[hsl(200,40%,97%)] border-t border-border shadow-lg z-50"
+                      className="fixed left-0 right-0 mt-1 bg-card border-t border-border shadow-lg z-50"
                       style={{ top: 'auto' }}
                       onMouseEnter={() => openSecondary(link.label)}
                       onMouseLeave={closeSecondary}
@@ -342,13 +342,7 @@ const Header = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.15 }}
-              className={`absolute top-full left-0 right-0 border-t border-border shadow-lg z-50 ${
-                activeMega === 'Ausbildung' ? 'bg-[hsl(185,100%,97%)]' :
-                activeMega === 'Weiterbildung' ? 'bg-[hsl(80,60%,96%)]' :
-                activeMega === 'Hochschule' ? 'bg-[hsl(28,100%,97%)]' :
-                activeMega === 'Internationale Anerkennung' ? 'bg-[hsl(335,60%,97%)]' :
-                'bg-card'
-              }`}
+              className="absolute top-full left-0 right-0 bg-card border-t border-border shadow-lg z-50"
               onMouseEnter={() => openMega(activeMega)}
               onMouseLeave={closeMega}
             >
