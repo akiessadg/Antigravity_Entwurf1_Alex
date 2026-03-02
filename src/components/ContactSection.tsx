@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Clock, ArrowRight, Building2, ExternalLink } from 'lucide-react';
-import DecoShapes from '@/components/DecoShapes';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
@@ -81,11 +80,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section className="relative py-20 lg:py-32 bg-background overflow-hidden" id="kontakt">
-      <DecoShapes shapes={[
-        { type: 'filled', color: '335, 85%, 45%', width: 160, height: 120, rotate: 18, top: '4%', right: '-2%', opacity: 0.05 },
-        { type: 'outline', color: '80, 100%, 40%', width: 180, height: 150, rotate: -10, bottom: '10%', left: '-3%', opacity: 0.15 },
-      ]} />
+    <section className="py-20 lg:py-32 bg-background" id="kontakt">
       <div className="container">
         {/* Section Header */}
         <motion.div

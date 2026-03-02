@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Play, Award, Users, Building2, ShieldCheck, BadgeCheck, FileCheck, Stamp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import DecoShapes from '@/components/DecoShapes';
 
 const stats = [
   { icon: Users, value: '20.000+', label: 'Absolventen' },
@@ -18,7 +17,7 @@ const certifications = [
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-[hsl(var(--primary))]/10 via-background to-background" style={{ clipPath: 'inset(0)' }}>
+    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-[hsl(var(--primary))]/10 via-background to-background">
       {/* Content */}
       <div className="container relative z-10 py-20 lg:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:pt-8">
@@ -141,13 +140,6 @@ const Hero = () => {
           </motion.div>
         </div>
       </div>
-
-      {/* Decorative geometric shapes */}
-      <DecoShapes shapes={[
-        { type: 'filled', color: '185, 100%, 45%', width: 180, height: 140, rotate: -12, top: '8%', right: '-3%', opacity: 0.06 },
-        { type: 'outline', color: '335, 85%, 45%', width: 220, height: 180, rotate: 15, bottom: '5%', left: '-4%', opacity: 0.15 },
-        { type: 'filled', color: '80, 100%, 40%', width: 100, height: 80, rotate: -8, bottom: '12%', right: '8%', opacity: 0.05 },
-      ]} />
     </section>
   );
 };

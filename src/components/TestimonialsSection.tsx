@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
-import DecoShapes from '@/components/DecoShapes';
 
 const accentColors: Record<string, string> = {
   ausbildung: 'hsl(185, 100%, 45%)',
@@ -42,11 +41,7 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   return (
-    <section className="relative py-20 lg:py-32 bg-primary/5 overflow-hidden" id="bewertungen">
-      <DecoShapes shapes={[
-        { type: 'outline', color: '185, 100%, 45%', width: 200, height: 160, rotate: 10, top: '6%', left: '-3%', opacity: 0.18 },
-        { type: 'filled', color: '28, 100%, 55%', width: 140, height: 110, rotate: -15, bottom: '8%', right: '-2%', opacity: 0.06 },
-      ]} />
+    <section className="py-20 lg:py-32 bg-primary/5" id="bewertungen">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
