@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ArrowRight } from 'lucide-react';
+import GeometricShapes, { faqShapes } from '@/components/GeometricShapes';
 
 const faqCategories = [
   { id: 'allgemein', label: 'Allgemein', color: 'primary', bg: 'bg-primary', text: 'text-primary-foreground' },
@@ -66,8 +67,9 @@ const FAQSection = () => {
   };
 
   return (
-    <section className="py-20 lg:py-32 bg-primary/5" id="faq">
-      <div className="container">
+    <section className="relative py-20 lg:py-32 bg-primary/5" id="faq">
+      <GeometricShapes shapes={faqShapes} />
+      <div className="container relative z-[1]">
         <div className="space-y-12">
           {/* Header */}
           <motion.div

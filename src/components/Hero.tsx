@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Play, Award, Users, Building2, ShieldCheck, BadgeCheck, FileCheck, Stamp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import GeometricShapes, { heroShapes } from '@/components/GeometricShapes';
 
 const stats = [
   { icon: Users, value: '20.000+', label: 'Absolventen' },
@@ -18,6 +19,7 @@ const certifications = [
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-[hsl(var(--primary))]/10 via-background to-background">
+      <GeometricShapes shapes={heroShapes} />
       {/* Content */}
       <div className="container relative z-10 py-20 lg:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:pt-8">
