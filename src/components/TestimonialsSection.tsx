@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
+import GeometricShapes, { testimonialsShapes } from '@/components/GeometricShapes';
 
 const accentColors: Record<string, string> = {
   ausbildung: 'hsl(185, 100%, 45%)',
@@ -41,8 +42,9 @@ const testimonials = [
 
 const TestimonialsSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-primary/5" id="bewertungen">
-      <div className="container">
+    <section className="relative py-20 lg:py-32 bg-primary/5" id="bewertungen">
+      <GeometricShapes shapes={testimonialsShapes} />
+      <div className="container relative z-[1]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

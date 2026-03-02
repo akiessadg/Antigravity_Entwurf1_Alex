@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, GraduationCap, BookOpen, School, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import GeometricShapes, { bildungsbereicheShapes } from '@/components/GeometricShapes';
 
 const bildungsbereiche = [
   {
@@ -60,8 +61,9 @@ const item = {
 
 const BildungsbereicheSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-primary/5" id="bildungsbereiche">
-      <div className="container">
+    <section className="relative py-20 lg:py-32 bg-primary/5" id="bildungsbereiche">
+      <GeometricShapes shapes={bildungsbereicheShapes} />
+      <div className="container relative z-[1]">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

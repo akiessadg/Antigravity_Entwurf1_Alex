@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Award, ShieldCheck, Heart, MapPin, Handshake, GraduationCap } from 'lucide-react';
+import GeometricShapes, { whyUsShapes } from '@/components/GeometricShapes';
 
 const reasons = [
   {
@@ -48,8 +49,9 @@ const itemVariants = {
 
 const WhyUsSection = () => {
   return (
-    <section className="py-20 lg:pb-10 bg-background">
-      <div className="container">
+    <section className="relative py-20 lg:pb-10 bg-background overflow-hidden">
+      <GeometricShapes shapes={whyUsShapes} />
+      <div className="container relative z-[1]">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

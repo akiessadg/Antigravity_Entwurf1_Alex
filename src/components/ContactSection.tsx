@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Clock, ArrowRight, Building2, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import GeometricShapes, { contactShapes } from '@/components/GeometricShapes';
 
 const emailRouting: Record<string, string> = {
   ausbildung: 'ausbildung@gesundheit-akademie.de',
@@ -80,8 +81,9 @@ const ContactSection = () => {
   };
 
   return (
-    <section className="py-20 lg:py-32 bg-background" id="kontakt">
-      <div className="container">
+    <section className="relative py-20 lg:py-32 bg-background overflow-hidden" id="kontakt">
+      <GeometricShapes shapes={contactShapes} />
+      <div className="container relative z-[1]">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
