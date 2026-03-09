@@ -52,8 +52,9 @@ const socialLinks = [
 
 const SocialFeedSection = () => {
   return (
-    <section className="py-20 lg:py-32 bg-background" id="social">
-      <div className="container">
+    <section className="relative py-20 lg:py-32 bg-background overflow-hidden" id="social">
+      <GeometricShapes shapes={socialFeedShapes} />
+      <div className="container relative z-[1]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
