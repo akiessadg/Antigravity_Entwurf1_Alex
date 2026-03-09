@@ -79,9 +79,24 @@ export const faqShapes: Shape[] = [
 ];
 
 export const contactShapes: Shape[] = [
-  { type: 'filled', color: '80, 100%, 40%', width: 150, height: 120, rotate: 15, top: '5%', right: '-50px', opacity: 0.07 },
-  { type: 'outline', color: '185, 100%, 45%', width: 200, height: 160, rotate: -12, bottom: '10%', left: '-70px', opacity: 0.09 },
-  { type: 'filled', color: '28, 100%, 55%', width: 100, height: 80, rotate: 28, top: '40%', left: '-30px', opacity: 0.05 },
+  // Large cyan filled - top left
+  { type: 'filled', color: '185, 100%, 45%', width: 280, height: 220, rotate: -15, top: '-60px', left: '-100px', opacity: 0.1 },
+  // Light cyan tint - top right
+  { type: 'filled', color: '195, 80%, 75%', width: 320, height: 260, rotate: 8, top: '-40px', right: '-120px', opacity: 0.08 },
+  // Green filled - mid left
+  { type: 'filled', color: '80, 100%, 40%', width: 240, height: 190, rotate: -20, top: '25%', left: '-80px', opacity: 0.08 },
+  // Magenta outline - large, crossing
+  { type: 'outline', color: '335, 85%, 45%', width: 350, height: 280, rotate: 12, top: '10%', left: '15%', opacity: 0.07 },
+  // Orange filled - bottom center-left
+  { type: 'filled', color: '28, 100%, 55%', width: 260, height: 200, rotate: -10, bottom: '-30px', left: '20%', opacity: 0.07 },
+  // Magenta filled - bottom right
+  { type: 'filled', color: '335, 85%, 45%', width: 220, height: 180, rotate: 15, bottom: '-20px', right: '-60px', opacity: 0.08 },
+  // Peach tint - bottom left
+  { type: 'filled', color: '25, 90%, 80%', width: 200, height: 160, rotate: -25, bottom: '5%', left: '-70px', opacity: 0.1 },
+  // Cyan outline - mid right
+  { type: 'outline', color: '185, 100%, 45%', width: 280, height: 220, rotate: -8, top: '40%', right: '-90px', opacity: 0.08 },
+  // Green small accent
+  { type: 'filled', color: '80, 100%, 40%', width: 120, height: 95, rotate: 30, bottom: '20%', right: '10%', opacity: 0.06 },
 ];
 
 export default GeometricShapes;
