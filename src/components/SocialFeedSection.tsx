@@ -1,16 +1,5 @@
 import { motion } from 'framer-motion';
 import { Instagram, Facebook, Youtube, Linkedin, ExternalLink } from 'lucide-react';
-import GeometricShapes from '@/components/GeometricShapes';
-
-const socialFeedShapes = [
-  { type: 'filled' as const, color: '335, 85%, 45%', width: 240, height: 190, rotate: -14, top: '-40px', left: '-80px', opacity: 0.08 },
-  { type: 'outline' as const, color: '185, 100%, 45%', width: 280, height: 220, rotate: 10, top: '20%', right: '-100px', opacity: 0.07 },
-  { type: 'filled' as const, color: '80, 100%, 40%', width: 200, height: 160, rotate: 20, bottom: '-20px', right: '15%', opacity: 0.07 },
-  { type: 'filled' as const, color: '28, 100%, 55%', width: 180, height: 140, rotate: -22, bottom: '15%', left: '-60px', opacity: 0.06 },
-  { type: 'outline' as const, color: '335, 85%, 45%', width: 260, height: 200, rotate: 8, top: '40%', left: '20%', opacity: 0.05 },
-  { type: 'filled' as const, color: '195, 80%, 75%', width: 220, height: 170, rotate: -10, top: '5%', right: '10%', opacity: 0.07 },
-  { type: 'filled' as const, color: '25, 90%, 80%', width: 150, height: 120, rotate: 18, bottom: '5%', left: '30%', opacity: 0.08 },
-];
 
 const socialPosts = [
   {
@@ -52,9 +41,8 @@ const socialLinks = [
 
 const SocialFeedSection = () => {
   return (
-    <section className="relative py-20 lg:py-32 bg-background overflow-hidden" id="social">
-      <GeometricShapes shapes={socialFeedShapes} />
-      <div className="container relative z-[1]">
+    <section className="py-20 lg:py-32 bg-background" id="social">
+      <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

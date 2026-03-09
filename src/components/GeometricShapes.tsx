@@ -62,13 +62,9 @@ export const bildungsbereicheShapes: Shape[] = [
 ];
 
 export const whyUsShapes: Shape[] = [
-  { type: 'filled', color: '185, 100%, 45%', width: 260, height: 200, rotate: -12, top: '-50px', right: '-90px', opacity: 0.09 },
-  { type: 'outline', color: '335, 85%, 45%', width: 300, height: 240, rotate: 10, top: '15%', left: '-100px', opacity: 0.07 },
-  { type: 'filled', color: '80, 100%, 40%', width: 200, height: 160, rotate: 25, bottom: '-30px', left: '10%', opacity: 0.07 },
-  { type: 'filled', color: '28, 100%, 55%', width: 180, height: 140, rotate: -18, bottom: '10%', right: '-50px', opacity: 0.07 },
-  { type: 'filled', color: '195, 80%, 75%', width: 240, height: 190, rotate: 8, top: '35%', right: '5%', opacity: 0.06 },
-  { type: 'outline', color: '80, 100%, 40%', width: 220, height: 170, rotate: -22, bottom: '20%', left: '-70px', opacity: 0.06 },
-  { type: 'filled', color: '25, 90%, 80%', width: 160, height: 130, rotate: 15, top: '5%', left: '30%', opacity: 0.08 },
+  { type: 'outline', color: '185, 100%, 45%', width: 240, height: 190, rotate: 10, top: '-30px', right: '-90px', opacity: 0.1 },
+  { type: 'filled', color: '335, 85%, 45%', width: 100, height: 80, rotate: -18, bottom: '10%', left: '-30px', opacity: 0.06 },
+  { type: 'filled', color: '80, 100%, 40%', width: 130, height: 100, rotate: 25, top: '30%', left: '-50px', opacity: 0.06 },
 ];
 
 export const testimonialsShapes: Shape[] = [
