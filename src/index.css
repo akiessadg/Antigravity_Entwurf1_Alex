@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Akademie der Gesundheit Berlin Brandenburg - Design System */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    /* Main Brand Color - Deep Professional Blue (CMYK: 97, 72, 31, 18) */
+    --primary: 207 80% 35%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Professional Gray (CMYK: 0,0,0, 65) */
+    --secondary: 0 0% 35%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Background Colors */
+    --background: 0 0% 100%;
+    --foreground: 210 25% 15%;
+    
+    /* Contrast Colors */
+    --muted: 0 0% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Card Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 210 25% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 25% 15%;
+    
+    /* Accent - Light Gray (CMYK: 0,0,0,15) */
+    --accent: 210 15% 92%;
+    --accent-foreground: 210 25% 15%;
+    
+    /* Bereich-spezifische Akzentfarben */
+    /* Ausbildung - Cyan (CMYK: 96, 0, 11, 0) */
+    --ausbildung: 199 76% 54%;
+    --ausbildung-light: 199 40% 96%;
+    --ausbildung-foreground: 0 0% 100%;
+    
+    /* Weiterbildung - Green (CMYK: 37, 0, 100, 0) */
+    --weiterbildung: 85 100% 40%;
+    --weiterbildung-light: 85 60% 96%;
+    --weiterbildung-foreground: 0 0% 100%;
+    
+    /* Hochschule - Orange (CMYK: 0, 50, 80, 0) */
+    --hochschule: 28 100% 55%;
+    --hochschule-light: 28 60% 96%;
+    --hochschule-foreground: 0 0% 100%;
+    
+    /* Anerkennung - Magenta/Red (CMYK: 0, 100, 36, 22) */
+    --anerkennung: 340 85% 45%;
+    --anerkennung-light: 340 50% 96%;
+    --anerkennung-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 207 80% 35%;
+    
+    --radius: 0.75rem;
+    
+    /* Geometric Design Elements */
+    --geometric-line: 207 80% 35%;
+    --geometric-outline: 207 80% 75%;
+    
+    /* Trust & Professional */
+    --trust-badge: 207 80% 35%;
+    --success: 142 76% 36%;
+    
+    /* Subtle blue background */
+    --primary-subtle: 207 60% 98%;
+  }
+
+  .dark {
+    --background: 210 25% 8%;
+    --foreground: 210 20% 95%;
+    --card: 210 25% 12%;
+    --card-foreground: 210 20% 95%;
+    --popover: 210 25% 12%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 207 75% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 25%;
+    --secondary-foreground: 210 20% 95%;
+    --muted: 210 20% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 210 20% 20%;
+    --accent-foreground: 210 20% 95%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 20%;
+    --input: 210 20% 20%;
+    --ring: 207 75% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  h2 {
+    @apply leading-[2.0];
+  }
+}
+
+@layer components {
+  /* Geometric Design Elements - Inspired by Clipboard */
+  .geometric-block {
+    @apply relative overflow-hidden;
+  }
+
+  .geometric-block::before {
+    content: '';
+    @apply absolute inset-0 border border-primary/20;
+    transform: translate(8px, 8px);
+  }
+
+  /* Scrolling Line Animation */
+  .scroll-line {
+    @apply fixed left-8 top-0 w-0.5 bg-primary z-50;
+    height: var(--scroll-height, 0%);
+    transition: height 0.1s linear;
+  }
+
+  /* Category Cards with Color Coding */
+  .category-ausbildung {
+    @apply bg-gradient-to-br from-[hsl(var(--ausbildung))] to-[hsl(195_100%_35%)];
+  }
+
+  .category-weiterbildung {
+    @apply bg-gradient-to-br from-[hsl(var(--weiterbildung))] to-[hsl(85_100%_30%)];
+  }
+
+  .category-hochschule {
+    @apply bg-gradient-to-br from-[hsl(var(--hochschule))] to-[hsl(28_100%_45%)];
+  }
+
+  .category-anerkennung {
+    @apply bg-gradient-to-br from-[hsl(var(--anerkennung))] to-[hsl(340_85%_35%)];
+  }
+
+  /* Trust Badge Styling */
+  .trust-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-medium text-sm;
+  }
+
+  /* Interactive Card Hover */
+  .interactive-card {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  /* Section Headers */
+  .section-header {
+    @apply relative inline-block;
+  }
+
+  .section-header::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-12 h-1 bg-primary rounded-full;
+  }
+
+  /* Navigation Active State */
+  .nav-active {
+    @apply relative text-primary font-semibold;
+  }
+
+  .nav-active::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-full h-0.5 bg-primary;
+  }
+}
+
+@layer utilities {
+  /* Focus Visible for Accessibility */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2;
+  }
+
+  /* Text Balance for Headlines */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-[hsl(var(--ausbildung))] bg-clip-text text-transparent;
+  }
+
+  /* Geometric Decorations */
+  .geo-decoration {
+    @apply absolute pointer-events-none;
+  }
+}
